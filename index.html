@@ -1,0 +1,3127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kunnaja — Collection Printemps/Été 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   RESET & ROOT
+═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --brun:    #29150B;
+  --brun2:   #4A2918;
+  --brun3:   #1a0d06;
+  --or:      #D4AF37;
+  --creme:   #F5EFE0;
+  --creme2:  #EDE3CE;
+  --muted:   #7a6650;
+  --serif:   'Baskerville Display PT','Baskerville','Big Caslon',Georgia,serif;
+  --sans:    'Cormorant Garamond','Georgia',serif;
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--sans);
+  background: var(--creme);
+  color: var(--brun);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+img { display: block; max-width: 100%; }
+button { cursor: pointer; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* ═══════════════════════════════════════════
+   TYPOGRAPHY HELPERS
+═══════════════════════════════════════════ */
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--or);
+}
+.serif-italic { font-style: italic; }
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════ */
+#nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 56px;
+  height: 68px;
+  background: rgba(245, 239, 224, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 0.5px solid rgba(41, 21, 11, 0.12);
+  transition: box-shadow 0.3s;
+}
+#nav.scrolled { box-shadow: 0 2px 24px rgba(41,21,11,0.06); }
+
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.nav-logo:hover { color: var(--brun2); }
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+}
+.nav-links a {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  padding-bottom: 3px;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 1px;
+  background: var(--or);
+  transition: width 0.35s ease;
+}
+.nav-links a:hover::after,
+.nav-links a.active::after { width: 100%; }
+.nav-links a.active { color: var(--brun); }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.nav-icon-btn {
+  background: none;
+  border: none;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--brun);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.2s;
+  cursor: pointer;
+}
+.nav-icon-btn:hover { color: var(--or); }
+
+/* Hamburger */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  z-index: 201;
+}
+.nav-hamburger span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--brun);
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+.nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* Mobile menu overlay */
+.nav-mobile-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--creme);
+  z-index: 199;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.nav-mobile-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+.nav-mobile-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+.nav-mobile-links a {
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 400;
+  color: var(--brun);
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+.nav-mobile-links a:hover { color: var(--or); }
+.nav-mobile-panier {
+  margin-top: 48px;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: none;
+  border: 0.5px solid rgba(41,21,11,0.2);
+  padding: 14px 32px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.nav-mobile-panier:hover { background: var(--brun); color: var(--creme); border-color: var(--brun); }
+.cart-badge {
+  background: var(--or);
+  color: var(--brun);
+  font-size: 9px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 99px;
+  min-width: 18px;
+  text-align: center;
+  display: none;
+  line-height: 1.4;
+}
+
+/* ═══════════════════════════════════════════
+   PAGE SYSTEM
+═══════════════════════════════════════════ */
+main { padding-top: 68px; }
+
+.page {
+  display: none;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  min-height: calc(100vh - 68px);
+}
+.page.active { display: block; }
+.page.visible { opacity: 1; transform: translateY(0); }
+
+/* ═══════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════ */
+.btn-solid {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--creme);
+  background: var(--brun);
+  border: 1.5px solid var(--brun);
+  padding: 15px 36px;
+  transition: all 0.28s ease;
+  cursor: pointer;
+}
+.btn-solid:hover {
+  background: var(--or);
+  border-color: var(--or);
+  color: var(--brun);
+}
+.btn-outline {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brun);
+  background: none;
+  border: 0.5px solid rgba(41,21,11,0.3);
+  padding: 14px 32px;
+  transition: all 0.25s;
+  cursor: pointer;
+}
+.btn-outline:hover { border-color: var(--or); color: var(--or); }
+.btn-text {
+  background: none;
+  border: none;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brun);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.2s;
+}
+.btn-text:hover { color: var(--or); }
+.btn-text .arrow { transition: transform 0.2s; }
+.btn-text:hover .arrow { transform: translateX(4px); }
+
+/* ═══════════════════════════════════════════
+   PAGE — ACCUEIL
+═══════════════════════════════════════════ */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 68px);
+}
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 72px 64px 72px 80px;
+}
+.hero-eyebrow { margin-bottom: 28px; }
+.hero-h1 {
+  font-family: var(--serif);
+  font-size: clamp(56px, 6vw, 88px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: var(--brun);
+  margin-bottom: 28px;
+}
+.hero-h1 em { font-style: italic; color: var(--brun2); }
+.hero-p {
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.82;
+  color: var(--muted);
+  max-width: 390px;
+  margin-bottom: 44px;
+}
+.hero-btns { display: flex; gap: 16px; align-items: center; }
+
+.hero-right {
+  background: var(--brun);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+}
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.055;
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--or) 0, var(--or) 1px,
+    transparent 0, transparent 22px
+  );
+}
+.hero-placeholder-label {
+  font-family: var(--serif);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(212,175,55,0.35);
+  position: relative;
+  z-index: 1;
+}
+.hero-badge {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  background: var(--or);
+  color: var(--brun);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  z-index: 2;
+}
+.hero-scroll-line {
+  position: absolute;
+  bottom: 40px;
+  right: 0;
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(212,175,55,0.4);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding-right: 32px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  z-index: 2;
+}
+.hero-scroll-line::before {
+  content: '';
+  width: 36px;
+  height: 0.5px;
+  background: rgba(212,175,55,0.3);
+}
+
+/* HIGHLIGHTS */
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 0.5px solid rgba(41,21,11,0.1);
+}
+.hl-item {
+  padding: 44px 36px;
+  border-right: 0.5px solid rgba(41,21,11,0.1);
+  cursor: pointer;
+  transition: background 0.25s;
+}
+.hl-item:last-child { border-right: none; }
+.hl-item:hover { background: var(--creme2); }
+.hl-num {
+  font-family: var(--serif);
+  font-size: 44px;
+  font-weight: 400;
+  color: rgba(212,175,55,0.28);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.hl-title {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--brun);
+  margin-bottom: 10px;
+}
+.hl-desc {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* ACCUEIL NEWSLETTER */
+.home-nl {
+  background: var(--brun);
+  padding: 80px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.home-nl-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: radial-gradient(circle at 75% 50%, var(--or), transparent 60%);
+}
+.home-nl-h {
+  font-family: var(--serif);
+  font-size: clamp(32px, 3.5vw, 50px);
+  font-weight: 400;
+  color: var(--creme);
+  line-height: 1.1;
+  position: relative;
+  z-index: 1;
+}
+.home-nl-h em { font-style: italic; color: var(--or); }
+.home-nl-right { position: relative; z-index: 1; }
+.home-nl-p {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: rgba(245,239,224,0.55);
+  margin-bottom: 28px;
+}
+.nl-form { display: flex; }
+.nl-input {
+  flex: 1;
+  background: rgba(245,239,224,0.08);
+  border: 0.5px solid rgba(245,239,224,0.18);
+  border-right: none;
+  color: var(--creme);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 300;
+  padding: 14px 20px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.nl-input::placeholder { color: rgba(245,239,224,0.3); }
+.nl-input:focus { border-color: rgba(212,175,55,0.4); }
+.nl-btn {
+  background: var(--or);
+  border: none;
+  color: var(--brun);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 14px 24px;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+.nl-btn:hover { background: var(--creme); }
+
+/* ═══════════════════════════════════════════
+   PAGE — COLLECTION
+═══════════════════════════════════════════ */
+.collection-header {
+  padding: 52px 80px 36px;
+  border-bottom: 0.5px solid rgba(41,21,11,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.page-title {
+  font-family: var(--serif);
+  font-size: clamp(38px, 4.5vw, 60px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--brun);
+}
+.page-title em { font-style: italic; }
+.filters { display: flex; gap: 4px; }
+.ftab {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: none;
+  border: 0.5px solid transparent;
+  padding: 9px 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.ftab:hover { color: var(--brun); border-color: rgba(41,21,11,0.2); }
+.ftab.on { background: var(--brun); color: var(--creme); border-color: var(--brun); }
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  padding: 2px 2px 0;
+}
+.prod-card {
+  background: var(--creme2);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.25s;
+}
+.prod-card:hover { background: var(--brun2); }
+.prod-img {
+  aspect-ratio: 3 / 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+  background: var(--creme2);
+}
+.prod-svg { opacity: 0.22; transition: opacity 0.25s; }
+.prod-card:hover .prod-svg { opacity: 0.1; }
+.prod-img-lbl {
+  font-family: var(--serif);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.25s;
+}
+.prod-card:hover .prod-img-lbl { color: rgba(245,239,224,0.3); }
+.new-tag {
+  position: absolute;
+  top: 16px; left: 16px;
+  background: var(--or);
+  color: var(--brun);
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  z-index: 2;
+}
+.quick-add {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: var(--brun);
+  color: var(--creme);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 13px;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+  transform: translateY(100%);
+  transition: transform 0.32s ease, background 0.2s;
+  z-index: 3;
+}
+.prod-card:hover .quick-add { transform: translateY(0); }
+.quick-add:hover { background: var(--or); color: var(--brun); }
+.prod-info {
+  padding: 18px 22px 22px;
+  background: var(--creme);
+  border-top: 0.5px solid rgba(41,21,11,0.06);
+}
+.prod-name {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--brun);
+  margin-bottom: 5px;
+}
+.prod-desc-s {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+.prod-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.prod-price {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--brun);
+}
+.prod-dots { display: flex; gap: 6px; }
+.cdot {
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  border: 0.5px solid rgba(41,21,11,0.2);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.cdot:hover { transform: scale(1.25); }
+
+/* ═══════════════════════════════════════════
+   PAGE — FICHE PRODUIT
+═══════════════════════════════════════════ */
+.produit-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 68px);
+}
+.produit-galerie {
+  background: var(--creme2);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 48px;
+  position: sticky;
+  top: 68px;
+  align-self: start;
+}
+.gal-main {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: var(--creme2);
+  overflow: hidden;
+  position: relative;
+}
+.gal-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--or) 0, var(--or) 1px,
+    transparent 0, transparent 22px
+  );
+}
+.gal-label {
+  font-family: var(--serif);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(212,175,55,0.35);
+  position: relative;
+  z-index: 1;
+}
+.gal-thumbs { display: flex; gap: 8px; }
+.gal-thumb {
+  flex: 1;
+  aspect-ratio: 1;
+  background: var(--creme2);
+  opacity: 0.55;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  overflow: hidden;
+}
+.gal-thumb:hover, .gal-thumb.sel { opacity: 1; }
+
+.produit-info {
+  padding: 52px 64px 52px 52px;
+  overflow-y: auto;
+}
+.prod-breadcrumb {
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 22px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.prod-breadcrumb span {
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.prod-breadcrumb span:hover { color: var(--or); }
+.prod-breadcrumb .sep { opacity: 0.4; }
+.prod-full-name {
+  font-family: var(--serif);
+  font-size: clamp(32px, 3.5vw, 46px);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--brun);
+  margin-bottom: 14px;
+}
+.prod-full-name em { font-style: italic; }
+.prod-full-price {
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 400;
+  color: var(--or);
+  margin-bottom: 24px;
+}
+.prod-full-desc {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--muted);
+  margin-bottom: 36px;
+  padding-bottom: 32px;
+  border-bottom: 0.5px solid rgba(41,21,11,0.1);
+}
+.option-lbl {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brun);
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.guide-link {
+  font-weight: 300;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.guide-link:hover { color: var(--or); }
+.size-grid { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 28px; }
+.size-btn {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--brun);
+  background: none;
+  border: 0.5px solid rgba(41,21,11,0.22);
+  padding: 9px 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.size-btn:hover, .size-btn.sel {
+  background: var(--brun);
+  color: var(--creme);
+  border-color: var(--brun);
+}
+.size-btn.out {
+  opacity: 0.35;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+.color-row { display: flex; gap: 10px; margin-bottom: 36px; align-items: center; }
+.cswatch {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: 0.5px solid rgba(41,21,11,0.18);
+  cursor: pointer;
+  transition: transform 0.2s, outline-offset 0.2s;
+}
+.cswatch:hover { transform: scale(1.15); }
+.cswatch.sel {
+  outline: 2px solid var(--or);
+  outline-offset: 3px;
+}
+.add-to-cart-btn {
+  width: 100%;
+  background: var(--brun);
+  color: var(--creme);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  padding: 19px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.25s;
+  margin-bottom: 10px;
+}
+.add-to-cart-btn:hover { background: var(--or); color: var(--brun); }
+.wishlist-btn {
+  width: 100%;
+  background: none;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 12px;
+  border: 0.5px solid rgba(41,21,11,0.14);
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 36px;
+}
+.wishlist-btn:hover { border-color: var(--or); color: var(--or); }
+.prod-details { border-top: 0.5px solid rgba(41,21,11,0.1); }
+.detail-acc {
+  border-bottom: 0.5px solid rgba(41,21,11,0.08);
+  overflow: hidden;
+}
+.detail-acc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brun);
+  transition: color 0.2s;
+}
+.detail-acc-header:hover { color: var(--or); }
+.detail-acc-icon { font-size: 16px; font-weight: 300; transition: transform 0.25s; }
+.detail-acc.open .detail-acc-icon { transform: rotate(45deg); }
+.detail-acc-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+.detail-acc.open .detail-acc-body { max-height: 200px; }
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-family: var(--sans);
+  font-size: 13px;
+}
+.detail-k { color: var(--muted); font-weight: 300; }
+.detail-v { color: var(--brun); font-weight: 400; }
+
+/* ═══════════════════════════════════════════
+   PAGE — LOOKBOOK
+═══════════════════════════════════════════ */
+#page-lookbook { background: var(--brun); }
+.lookbook-header {
+  padding: 60px 80px 52px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.lookbook-h {
+  font-family: var(--serif);
+  font-size: clamp(44px, 5.5vw, 72px);
+  font-weight: 400;
+  color: var(--creme);
+  line-height: 1.05;
+}
+.lookbook-h em { font-style: italic; color: var(--or); }
+.lookbook-sub {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(212,175,55,0.6);
+  max-width: 210px;
+  text-align: right;
+  line-height: 1.75;
+}
+.lb-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 3px;
+  padding: 0 3px 3px;
+}
+.lb-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--brun2);
+}
+.lb-item:first-child { grid-row: span 2; }
+.lb-img {
+  width: 100%;
+  min-height: 270px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.6s ease;
+}
+.lb-item:first-child .lb-img { min-height: 543px; }
+.lb-item:hover .lb-img { transform: scale(1.04); }
+.lb-img-lbl {
+  font-family: var(--serif);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(245,239,224,0.2);
+}
+.lb-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 18px 22px;
+  background: linear-gradient(to top, rgba(41,21,11,0.88), transparent);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.32s ease;
+}
+.lb-item:hover .lb-overlay { opacity: 1; transform: translateY(0); }
+.lb-pname {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--creme);
+  margin-bottom: 4px;
+}
+.lb-pprice {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--or);
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+.lb-see-btn {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--or);
+  background: none;
+  border: 0.5px solid rgba(212,175,55,0.4);
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.lb-see-btn:hover { background: var(--or); color: var(--brun); }
+
+/* ═══════════════════════════════════════════
+   PAGE — NOTRE HISTOIRE
+═══════════════════════════════════════════ */
+.histoire-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 420px;
+}
+.histoire-left {
+  background: var(--brun);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 72px;
+}
+.histoire-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--or) 0, var(--or) 1px,
+    transparent 0, transparent 22px
+  );
+}
+.histoire-h {
+  font-family: var(--serif);
+  font-size: clamp(44px, 5vw, 64px);
+  font-weight: 400;
+  color: var(--creme);
+  line-height: 1.07;
+  position: relative;
+  z-index: 1;
+}
+.histoire-h em { color: var(--or); font-style: italic; }
+.histoire-right {
+  padding: 72px 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.histoire-eyebrow { margin-bottom: 20px; }
+.histoire-p {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.88;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.histoire-p strong { font-weight: 500; color: var(--brun); }
+.histoire-quote {
+  border-left: 2px solid var(--or);
+  border-radius: 0;
+  padding-left: 22px;
+  margin: 30px 0;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--brun);
+  line-height: 1.55;
+}
+
+.values-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 0.5px solid rgba(41,21,11,0.1);
+  border-bottom: 0.5px solid rgba(41,21,11,0.1);
+}
+.val-item {
+  padding: 44px 40px;
+  border-right: 0.5px solid rgba(41,21,11,0.1);
+}
+.val-item:last-child { border-right: none; }
+.val-num {
+  font-family: var(--serif);
+  font-size: 56px;
+  font-weight: 400;
+  color: rgba(212,175,55,0.2);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.val-title {
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--brun);
+  margin-bottom: 12px;
+}
+.val-text {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.nansou-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--creme2);
+}
+.nansou-left {
+  padding: 72px 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.nansou-h {
+  font-family: var(--serif);
+  font-size: clamp(30px, 3.5vw, 44px);
+  font-weight: 400;
+  color: var(--brun);
+  line-height: 1.1;
+  margin-bottom: 18px;
+}
+.nansou-h em { font-style: italic; }
+.nansou-right {
+  background: var(--brun2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+.nansou-img-lbl {
+  font-family: var(--serif);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(212,175,55,0.3);
+}
+
+/* ═══════════════════════════════════════════
+   PAGE — PANIER
+═══════════════════════════════════════════ */
+.panier-wrap {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  min-height: calc(100vh - 68px);
+}
+.panier-left {
+  padding: 56px 64px;
+  border-right: 0.5px solid rgba(41,21,11,0.1);
+}
+.panier-right {
+  padding: 56px 48px;
+  background: var(--creme2);
+  position: sticky;
+  top: 68px;
+  align-self: start;
+}
+.panier-title {
+  font-family: var(--serif);
+  font-size: 44px;
+  font-weight: 400;
+  color: var(--brun);
+  margin-bottom: 40px;
+}
+.panier-title em { font-style: italic; }
+
+.cart-line {
+  display: flex;
+  gap: 20px;
+  padding: 24px 0;
+  border-bottom: 0.5px solid rgba(41,21,11,0.08);
+}
+.cart-line-img {
+  width: 90px;
+  height: 110px;
+  background: var(--brun2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  opacity: 0.65;
+}
+.cart-line-body { flex: 1; }
+.cart-line-name {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--brun);
+  margin-bottom: 4px;
+}
+.cart-line-variant {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  margin-bottom: 16px;
+}
+.cart-line-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.qty-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--sans);
+  font-size: 15px;
+  color: var(--brun);
+}
+.qbtn {
+  background: none;
+  border: 0.5px solid rgba(41,21,11,0.2);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--brun);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.qbtn:hover { background: var(--brun); color: var(--creme); }
+.cart-line-price {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--brun);
+}
+.remove-btn {
+  background: none;
+  border: none;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(122,102,80,0.5);
+  cursor: pointer;
+  transition: color 0.2s;
+  margin-top: 10px;
+}
+.remove-btn:hover { color: var(--or); }
+
+.cart-empty-state {
+  text-align: center;
+  padding: 80px 0;
+}
+.cart-empty-sym {
+  font-family: var(--serif);
+  font-size: 56px;
+  color: rgba(41,21,11,0.08);
+  line-height: 1;
+  margin-bottom: 20px;
+}
+.cart-empty-t {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-style: italic;
+  color: var(--brun);
+  margin-bottom: 12px;
+}
+.cart-empty-p {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+
+.summary-lbl {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--brun);
+  margin-bottom: 28px;
+}
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 300;
+  padding: 9px 0;
+}
+.summary-row.total {
+  font-family: var(--serif);
+  font-size: 24px;
+  color: var(--brun);
+  font-weight: 400;
+  border-top: 0.5px solid rgba(41,21,11,0.15);
+  margin-top: 10px;
+  padding-top: 18px;
+}
+.promo-row { display: flex; margin: 20px 0; }
+.promo-input {
+  flex: 1;
+  background: rgba(41,21,11,0.04);
+  border: 0.5px solid rgba(41,21,11,0.14);
+  border-right: none;
+  color: var(--brun);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 300;
+  padding: 12px 16px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.promo-input::placeholder { color: var(--muted); }
+.promo-input:focus { border-color: rgba(212,175,55,0.4); }
+.promo-btn {
+  background: var(--brun);
+  border: none;
+  color: var(--creme);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 12px 18px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.promo-btn:hover { background: var(--or); color: var(--brun); }
+.checkout-btn {
+  width: 100%;
+  background: var(--brun);
+  color: var(--creme);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  padding: 19px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.25s;
+  margin-bottom: 10px;
+}
+.checkout-btn:hover { background: var(--or); color: var(--brun); }
+.continue-shop-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 10px;
+  transition: color 0.2s;
+}
+.continue-shop-btn:hover { color: var(--or); }
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+.site-footer {
+  background: var(--brun3);
+  padding: 64px 80px 36px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 52px;
+}
+.footer-logo {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--creme);
+  margin-bottom: 14px;
+}
+.footer-brand-p {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.82;
+  color: rgba(245,239,224,0.38);
+  max-width: 240px;
+  margin-bottom: 24px;
+}
+.footer-socials { display: flex; gap: 10px; }
+.fsocial {
+  width: 34px; height: 34px;
+  border: 0.5px solid rgba(212,175,55,0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(212,175,55,0.45);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+  letter-spacing: 0;
+}
+.fsocial:hover { border-color: var(--or); color: var(--or); }
+.footer-col-t {
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--or);
+  opacity: 0.75;
+  margin-bottom: 18px;
+}
+.footer-links { display: flex; flex-direction: column; gap: 11px; }
+.footer-links a {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(245,239,224,0.38);
+  cursor: pointer;
+  transition: color 0.2s;
+  letter-spacing: 0.03em;
+}
+.footer-links a:hover { color: var(--or); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 0.5px solid rgba(245,239,224,0.07);
+  padding-top: 28px;
+}
+.footer-copy {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(245,239,224,0.22);
+  letter-spacing: 0.05em;
+}
+.footer-legal { display: flex; gap: 22px; }
+.footer-legal a {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(245,239,224,0.22);
+  cursor: pointer;
+  transition: color 0.2s;
+  letter-spacing: 0.05em;
+}
+.footer-legal a:hover { color: rgba(212,175,55,0.5); }
+
+/* ═══════════════════════════════════════════
+   TOAST NOTIFICATION
+═══════════════════════════════════════════ */
+#toast {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  background: var(--brun);
+  color: var(--creme);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  padding: 14px 24px;
+  z-index: 999;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: all 0.3s ease;
+  pointer-events: none;
+  border-left: 3px solid var(--or);
+}
+#toast.show { opacity: 1; transform: translateY(0); }
+
+/* ═══════════════════════════════════════════
+   FADE-IN ANIMATION
+═══════════════════════════════════════════ */
+.fade-up {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.fade-up.in { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: 0.1s; }
+.d2 { transition-delay: 0.2s; }
+.d3 { transition-delay: 0.3s; }
+.d4 { transition-delay: 0.4s; }
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE (basique)
+═══════════════════════════════════════════ */
+/* ═══════════════════════════════════════════
+   PAGE — CHECKOUT
+═══════════════════════════════════════════ */
+.checkout-wrap {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  min-height: calc(100vh - 68px);
+  align-items: start;
+}
+.checkout-left {
+  padding: 52px 64px 80px;
+  border-right: 0.5px solid rgba(41,21,11,0.1);
+}
+.checkout-right {
+  padding: 52px 48px;
+  background: var(--creme2);
+  position: sticky;
+  top: 68px;
+}
+
+/* Steps */
+.checkout-steps {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 48px;
+}
+.ck-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0.35;
+  transition: opacity 0.3s;
+}
+.ck-step.active { opacity: 1; }
+.ck-step.done { opacity: 0.6; }
+.ck-step-num {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(41,21,11,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--brun);
+  transition: all 0.3s;
+}
+.ck-step.active .ck-step-num {
+  background: var(--brun);
+  color: var(--creme);
+  border-color: var(--brun);
+}
+.ck-step.done .ck-step-num {
+  background: var(--or);
+  color: var(--brun);
+  border-color: var(--or);
+}
+.ck-step-lbl {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--brun);
+}
+.ck-step-sep {
+  flex: 1;
+  height: 0.5px;
+  background: rgba(41,21,11,0.15);
+  margin: 0 14px;
+}
+
+/* Section title */
+.ck-section-title {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--brun);
+  margin-bottom: 28px;
+  line-height: 1.1;
+}
+
+/* Fields */
+.ck-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.ck-field-row {
+  display: flex;
+  gap: 14px;
+}
+.ck-field-row .ck-field { flex: 1; }
+.ck-label {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brun);
+}
+.ck-input {
+  background: rgba(41,21,11,0.03);
+  border: 0.5px solid rgba(41,21,11,0.18);
+  color: var(--brun);
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 300;
+  padding: 13px 16px;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.ck-input:focus {
+  border-color: rgba(212,175,55,0.55);
+  background: rgba(212,175,55,0.04);
+}
+.ck-input::placeholder { color: rgba(122,102,80,0.45); }
+.ck-select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2329150B' stroke-width='1.2' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+.ck-divider {
+  height: 0.5px;
+  background: rgba(41,21,11,0.1);
+  margin: 32px 0;
+}
+
+/* Shipping options */
+.ck-shipping-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 32px; }
+.ck-ship-opt {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 0.5px solid rgba(41,21,11,0.15);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.ck-ship-opt:hover { border-color: rgba(212,175,55,0.5); background: rgba(212,175,55,0.03); }
+.ck-ship-opt.selected {
+  border-color: var(--or);
+  background: rgba(212,175,55,0.06);
+}
+.ck-ship-radio {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(41,21,11,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.2s;
+}
+.ck-ship-opt.selected .ck-ship-radio { border-color: var(--or); }
+.ck-ship-radio-inner {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--or);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.ck-ship-opt.selected .ck-ship-radio-inner { opacity: 1; }
+.ck-ship-info { flex: 1; }
+.ck-ship-name {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--brun);
+  margin-bottom: 2px;
+}
+.ck-ship-delay {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+.ck-ship-price {
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--brun);
+  white-space: nowrap;
+}
+
+/* Payment */
+.ck-secure-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(212,175,55,0.08);
+  border: 0.5px solid rgba(212,175,55,0.3);
+  padding: 12px 18px;
+  margin-bottom: 28px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: var(--brun);
+}
+.ck-secure-icon { font-size: 14px; }
+.ck-pay-methods { display: flex; gap: 4px; margin-bottom: 24px; }
+.ck-pay-tab {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: none;
+  border: 0.5px solid rgba(41,21,11,0.15);
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.ck-pay-tab.on { background: var(--brun); color: var(--creme); border-color: var(--brun); }
+.ck-card-input-wrap { position: relative; }
+.ck-card-icons {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 6px;
+}
+.ck-card-icon {
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  border: 0.5px solid rgba(41,21,11,0.15);
+  padding: 3px 6px;
+  border-radius: 2px;
+  opacity: 0.6;
+}
+.ck-paypal-block {
+  border: 0.5px solid rgba(41,21,11,0.15);
+  padding: 32px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+.ck-paypal-logo {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 400;
+  color: #003087;
+  margin-bottom: 12px;
+  font-style: italic;
+}
+.ck-paypal-p {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* CTA buttons */
+.ck-next-btn {
+  width: 100%;
+  background: var(--brun);
+  color: var(--creme);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  padding: 18px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.25s;
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+.ck-next-btn:hover { background: var(--or); color: var(--brun); }
+.ck-confirm-btn {
+  width: 100%;
+  background: var(--or);
+  color: var(--brun);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 18px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.25s;
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+.ck-confirm-btn:hover { background: var(--brun); color: var(--creme); }
+.ck-back-link {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 10px;
+  transition: color 0.2s;
+  text-align: center;
+}
+.ck-back-link:hover { color: var(--or); }
+
+/* Reassurance */
+.ck-reassurance {
+  display: flex;
+  gap: 24px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 0.5px solid rgba(41,21,11,0.08);
+}
+.ck-reassur-item {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  line-height: 1.4;
+}
+
+/* Confirmation screen */
+.ck-confirm-screen {
+  text-align: center;
+  padding: 40px 0 80px;
+}
+.ck-confirm-icon {
+  font-family: var(--serif);
+  font-size: 56px;
+  color: var(--or);
+  line-height: 1;
+  margin-bottom: 24px;
+  animation: pulse-or 1.5s ease-in-out infinite;
+}
+@keyframes pulse-or {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.7; transform: scale(1.08); }
+}
+.ck-confirm-title {
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: 400;
+  color: var(--brun);
+  margin-bottom: 14px;
+  font-style: italic;
+}
+.ck-confirm-sub {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--muted);
+  margin-bottom: 28px;
+  line-height: 1.7;
+}
+.ck-confirm-num {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: var(--creme2);
+  color: var(--brun);
+  padding: 12px 24px;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+.ck-confirm-p {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--muted);
+  max-width: 420px;
+  margin: 0 auto;
+  line-height: 1.75;
+}
+
+/* Recap right */
+.ck-recap-title {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--brun);
+  margin-bottom: 24px;
+}
+.ck-recap-line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 0.5px solid rgba(41,21,11,0.07);
+}
+.ck-recap-line-img {
+  width: 56px; height: 68px;
+  background: var(--brun2);
+  opacity: 0.5;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ck-recap-line-body { flex: 1; }
+.ck-recap-line-name {
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--brun);
+  margin-bottom: 2px;
+}
+.ck-recap-line-qty {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--muted);
+}
+.ck-recap-line-price {
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--brun);
+  white-space: nowrap;
+}
+.ck-recap-divider {
+  height: 0.5px;
+  background: rgba(41,21,11,0.12);
+  margin: 20px 0;
+}
+.ck-recap-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted);
+  padding: 6px 0;
+}
+.ck-recap-total {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--brun);
+  border-top: 0.5px solid rgba(41,21,11,0.15);
+  margin-top: 8px;
+  padding-top: 16px;
+}
+.ck-recap-logo {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(41,21,11,0.15);
+  margin-top: 36px;
+  margin-bottom: 6px;
+}
+.ck-recap-tagline {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(41,21,11,0.3);
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 900px) {
+  .hero, .histoire-hero, .nansou-strip, .home-nl,
+  .produit-wrap, .panier-wrap, .checkout-wrap { grid-template-columns: 1fr; }
+  .hero-right, .nansou-right { min-height: 300px; }
+  .hero-left, .produit-info, .histoire-right,
+  .nansou-left, .panier-left, .panier-right,
+  .checkout-left, .checkout-right { padding: 40px 24px; }
+  .checkout-right { position: static; }
+  .ck-field-row { flex-direction: column; gap: 0; }
+  .ck-reassurance { flex-direction: column; gap: 12px; }
+  .produit-galerie { position: static; }
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  #nav { padding: 0 24px; }
+  .collection-header, .lookbook-header, .histoire-left { padding: 36px 24px; }
+  .products-grid, .lb-grid { grid-template-columns: repeat(2, 1fr); }
+  .lb-item:first-child { grid-row: span 1; }
+  .highlights, .values-strip, .footer-grid { grid-template-columns: 1fr; }
+  .hl-item, .val-item { border-right: none; border-bottom: 0.5px solid rgba(41,21,11,0.1); }
+  .site-footer { padding: 40px 24px 28px; }
+  .home-nl { padding: 48px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVIGATION ═══ -->
+<div class="nav-mobile-overlay" id="nav-mobile-overlay">
+  <ul class="nav-mobile-links">
+    <li><a onclick="mobileGoTo('accueil')">Accueil</a></li>
+    <li><a onclick="mobileGoTo('collection')">Collection</a></li>
+    <li><a onclick="mobileGoTo('lookbook')">Lookbook</a></li>
+    <li><a onclick="mobileGoTo('histoire')">À propos</a></li>
+  </ul>
+  <button class="nav-mobile-panier" onclick="mobileGoTo('panier')">Panier</button>
+</div>
+
+<nav id="nav">
+  <div class="nav-logo" onclick="goTo('accueil')">Kunnaja</div>
+  <ul class="nav-links">
+    <li><a id="nl-accueil" class="active" onclick="goTo('accueil')">Accueil</a></li>
+    <li><a id="nl-collection" onclick="goTo('collection')">Collection</a></li>
+    <li><a id="nl-lookbook" onclick="goTo('lookbook')">Lookbook</a></li>
+    <li><a id="nl-histoire" onclick="goTo('histoire')">À propos</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-icon-btn" onclick="goTo('panier')">
+      Panier
+      <span class="cart-badge" id="cart-badge">0</span>
+    </button>
+    <button class="nav-hamburger" id="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ═══════════════════════════════════════
+       PAGE : ACCUEIL
+  ═══════════════════════════════════════ -->
+  <div id="page-accueil" class="page active">
+
+    <section class="hero">
+      <div class="hero-left">
+        <p class="eyebrow hero-eyebrow fade-up">Printemps / Été 2025</p>
+        <h1 class="hero-h1 fade-up d1">
+          L'<em>ardeur</em><br>comme<br>signature.
+        </h1>
+        <p class="hero-p fade-up d2">
+          De Bamako à Paris, chaque pièce Kunnaja porte l'histoire d'une force tranquille, d'un renouveau tissé dans le quotidien.
+        </p>
+        <div class="hero-btns fade-up d3">
+          <button class="btn-solid" onclick="goTo('collection')">Découvrir la collection</button>
+          <button class="btn-text" onclick="goTo('histoire')">Notre histoire <span class="arrow">→</span></button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img src="images/Outdoor Lookbook.png" alt="Kunnaja T-Shirt — Lookbook S/É 2025" class="hero-img" loading="eager">
+        <div class="hero-badge">Collection printemps / été</div>
+        <div class="hero-scroll-line">Défiler</div>
+      </div>
+    </section>
+
+    <section class="highlights">
+      <div class="hl-item fade-up" onclick="goTo('collection')">
+        <div class="hl-num">5</div>
+        <div class="hl-title">Pièces signature</div>
+        <p class="hl-desc">Veste, t-shirt, chemise, cargo et short — une garde-robe complète et cohérente pour la saison.</p>
+      </div>
+      <div class="hl-item fade-up d1" onclick="goTo('lookbook')">
+        <div class="hl-num">1</div>
+        <div class="hl-title">Lookbook éditorial</div>
+        <p class="hl-desc">Une vision, des silhouettes pensées pour le mouvement et la légèreté du printemps parisien.</p>
+      </div>
+      <div class="hl-item fade-up d2" onclick="goTo('histoire')">
+        <div class="hl-num">∞</div>
+        <div class="hl-title">L'ardeur</div>
+        <p class="hl-desc">La marque naît d'une histoire vraie — celle de Nansou, de Bamako à Paris, forgée par la vie.</p>
+      </div>
+    </section>
+
+    <section class="home-nl">
+      <div class="home-nl-pattern"></div>
+      <h2 class="home-nl-h">Ne manquez<br>rien de <em>Kunnaja.</em></h2>
+      <div class="home-nl-right">
+        <p class="home-nl-p">Nouvelles pièces, événements, histoires derrière la marque. Soyez les premiers informés — une communauté de gens qui avancent.</p>
+        <div class="nl-form">
+          <input class="nl-input" type="email" placeholder="Votre adresse e-mail">
+          <button class="nl-btn">S'inscrire</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">Kunnaja</div>
+          <p class="footer-brand-p">Une marque née de l'ardeur et du mouvement. Des pièces pour ceux qui construisent leur avenir, entre Bamako et Paris.</p>
+          <div class="footer-socials">
+            <a class="fsocial" href="#">IG</a>
+            <a class="fsocial" href="#">TK</a>
+            <a class="fsocial" href="#">FB</a>
+          </div>
+        </div>
+        <div>
+          <p class="footer-col-t">Collection</p>
+          <ul class="footer-links">
+            <li><a onclick="goTo('collection')">Toutes les pièces</a></li>
+            <li><a onclick="goTo('lookbook')">Lookbook</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-t">La marque</p>
+          <ul class="footer-links">
+            <li><a onclick="goTo('histoire')">Notre histoire</a></li>
+            <li><a href="#">Nos valeurs</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-t">Aide</p>
+          <ul class="footer-links">
+            <li><a href="#">Livraison</a></li>
+            <li><a href="#">Retours</a></li>
+            <li><a href="#">Guide des tailles</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 Kunnaja. Tous droits réservés.</p>
+        <div class="footer-legal">
+          <a href="#">Mentions légales</a>
+          <a href="#">CGV</a>
+          <a href="#">Confidentialité</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       PAGE : COLLECTION
+  ═══════════════════════════════════════ -->
+  <div id="page-collection" class="page">
+
+    <div class="collection-header">
+      <h1 class="page-title">La <em>collection</em></h1>
+      <div class="filters">
+        <button class="ftab on" onclick="filterProd('tous', this)">Tous</button>
+        <button class="ftab" onclick="filterProd('hauts', this)">Hauts</button>
+        <button class="ftab" onclick="filterProd('bas', this)">Bas</button>
+        <button class="ftab" onclick="filterProd('vestes', this)">Vestes</button>
+      </div>
+    </div>
+
+    <div class="products-grid" id="pgrid">
+
+      <div class="prod-card fade-up" data-cat="vestes" onclick="openProd(0)">
+        <div class="prod-img" style="background:#e8ecef;">
+          <img src="images/E-shop Model _ Back View.png" alt="Veste Étoile" style="width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0;">
+          <button class="quick-add" onclick="event.stopPropagation(); addToCart(0)">+ Ajouter au panier</button>
+        </div>
+        <div class="prod-info">
+          <div class="prod-name">Veste Étoile</div>
+          <div class="prod-desc-s">Veste légère coton twill, broderie double étoile — Undercover Collection.</div>
+          <div class="prod-foot">
+            <span class="prod-price">149 €</span>
+            <div class="prod-dots">
+              <div class="cdot" style="background:#5a6a7a" title="Bleu-gris"></div>
+              <div class="cdot" style="background:#29150B" title="Brun nuit"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card fade-up d1" data-cat="hauts" onclick="openProd(1)">
+        <div class="prod-img" style="background:#c5d5e0;">
+          <span class="new-tag">Nouveau</span>
+          <img src="images/Outdoor Lookbook.png" alt="T-Shirt Entrelacé" style="width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0;">
+          <button class="quick-add" onclick="event.stopPropagation(); addToCart(1)">+ Ajouter au panier</button>
+        </div>
+        <div class="prod-info">
+          <div class="prod-name">T-Shirt Entrelacé</div>
+          <div class="prod-desc-s">260g heavy cotton jersey, broderie entrelacée KJ — Undercover Collection.</div>
+          <div class="prod-foot">
+            <span class="prod-price">89 €</span>
+            <div class="prod-dots">
+              <div class="cdot" style="background:#4a7a9b" title="Bleu 68"></div>
+              <div class="cdot" style="background:#F5EFE0;border-color:rgba(41,21,11,0.3)" title="Crème"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card fade-up d2" data-cat="hauts" onclick="openProd(2)">
+        <div class="prod-img" style="background:#f5f0e8;">
+          <img src="images/Kunnaja Shirt _ 9_16 Lifestyle.png" alt="Chemise Tressée" style="width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0;">
+          <button class="quick-add" onclick="event.stopPropagation(); addToCart(2)">+ Ajouter au panier</button>
+        </div>
+        <div class="prod-info">
+          <div class="prod-name">Chemise Tressée</div>
+          <div class="prod-desc-s">Coton oxford, broderie tressée KJ sur la poche — Collection S/É.</div>
+          <div class="prod-foot">
+            <span class="prod-price">109 €</span>
+            <div class="prod-dots">
+              <div class="cdot" style="background:#FFFFFF;border-color:rgba(41,21,11,0.3)" title="Blanc"></div>
+              <div class="cdot" style="background:#F5EFE0;border-color:rgba(41,21,11,0.3)" title="Crème"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card fade-up d3" data-cat="bas" onclick="openProd(3)">
+        <div class="prod-img" style="background:#c8cfc0;">
+          <img src="images/Side Profile Studio.png" alt="Cargo KJ" style="width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0;">
+          <button class="quick-add" onclick="event.stopPropagation(); addToCart(3)">+ Ajouter au panier</button>
+        </div>
+        <div class="prod-info">
+          <div class="prod-name">Cargo KJ</div>
+          <div class="prod-desc-s">Coton kaki, 6 poches, broderie rope — Collection Printemps/Été.</div>
+          <div class="prod-foot">
+            <span class="prod-price">129 €</span>
+            <div class="prod-dots">
+              <div class="cdot" style="background:#7a8c6a" title="Kaki"></div>
+              <div class="cdot" style="background:#29150B" title="Brun nuit"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card fade-up d4" data-cat="bas" onclick="openProd(4)">
+        <div class="prod-img" style="background:#d8d8d8;">
+          <span class="new-tag">Nouveau</span>
+          <img src="images/Male Model Shorts 2.png" alt="Short Entrelacé" style="width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0;">
+          <button class="quick-add" onclick="event.stopPropagation(); addToCart(4)">+ Ajouter au panier</button>
+        </div>
+        <div class="prod-info">
+          <div class="prod-name">Short Entrelacé</div>
+          <div class="prod-desc-s">Molleton gris chiné 300g, broderie entrelacée KJ — Undercover Collection.</div>
+          <div class="prod-foot">
+            <span class="prod-price">89 €</span>
+            <div class="prod-dots">
+              <div class="cdot" style="background:#b0b0b0" title="Gris chiné"></div>
+              <div class="cdot" style="background:#29150B" title="Brun nuit"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <footer class="site-footer" style="margin-top: 2px">
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 Kunnaja. Tous droits réservés.</p>
+        <div class="footer-legal">
+          <a href="#">Mentions légales</a>
+          <a href="#">CGV</a>
+          <a href="#">Confidentialité</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       PAGE : FICHE PRODUIT
+  ═══════════════════════════════════════ -->
+  <div id="page-produit" class="page">
+    <div class="produit-wrap">
+      <div class="produit-galerie">
+        <div class="gal-main" id="gal-main">
+          <img id="gal-img-main" src="" alt="Produit" style="width:100%;height:100%;object-fit:cover;display:block;">
+        </div>
+        <div class="gal-thumbs" id="gal-thumbs">
+          <div class="gal-thumb sel" onclick="selThumb(this,0)"><img id="gal-t0" src="" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div class="gal-thumb" onclick="selThumb(this,1)"><img id="gal-t1" src="" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div class="gal-thumb" onclick="selThumb(this,2)"><img id="gal-t2" src="" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+        </div>
+      </div>
+      <div class="produit-info">
+        <div class="prod-breadcrumb">
+          <span onclick="goTo('collection')">Collection</span>
+          <span class="sep">/</span>
+          <span id="bread-name">—</span>
+        </div>
+        <h1 class="prod-full-name" id="prod-full-name">—</h1>
+        <div class="prod-full-price" id="prod-full-price">—</div>
+        <p class="prod-full-desc" id="prod-full-desc">—</p>
+
+        <div class="option-lbl">
+          Taille
+          <span class="guide-link">Guide des tailles</span>
+        </div>
+        <div class="size-grid">
+          <button class="size-btn" onclick="selSize(this)">XS</button>
+          <button class="size-btn sel" onclick="selSize(this)">S</button>
+          <button class="size-btn" onclick="selSize(this)">M</button>
+          <button class="size-btn" onclick="selSize(this)">L</button>
+          <button class="size-btn" onclick="selSize(this)">XL</button>
+          <button class="size-btn out" title="Rupture de stock">XXL</button>
+        </div>
+
+        <div class="option-lbl">Couleur — <span id="color-name" style="font-weight:300;letter-spacing:0.05em;font-size:11px;text-transform:none">Brun nuit</span></div>
+        <div class="color-row" id="prod-colors"></div>
+
+        <button class="add-to-cart-btn" id="prod-atc-btn">Ajouter au panier</button>
+        <button class="wishlist-btn">♡ Ajouter à ma liste de souhaits</button>
+
+        <div class="prod-details" id="prod-details">
+          <div class="detail-acc open">
+            <div class="detail-acc-header" onclick="toggleAcc(this)">
+              Composition & entretien
+              <span class="detail-acc-icon">+</span>
+            </div>
+            <div class="detail-acc-body" id="acc-compo">
+              <!-- filled dynamically -->
+            </div>
+          </div>
+          <div class="detail-acc">
+            <div class="detail-acc-header" onclick="toggleAcc(this)">
+              Livraison & retours
+              <span class="detail-acc-icon">+</span>
+            </div>
+            <div class="detail-acc-body">
+              <div class="detail-row"><span class="detail-k">Livraison standard</span><span class="detail-v">3–5 jours ouvrés</span></div>
+              <div class="detail-row"><span class="detail-k">Livraison express</span><span class="detail-v">24–48h</span></div>
+              <div class="detail-row"><span class="detail-k">Offerte dès</span><span class="detail-v">80 € d'achat</span></div>
+              <div class="detail-row"><span class="detail-k">Retours</span><span class="detail-v">30 jours</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       PAGE : LOOKBOOK
+  ═══════════════════════════════════════ -->
+  <div id="page-lookbook" class="page">
+    <div class="lookbook-header">
+      <h1 class="lookbook-h fade-up">Lookbook<br><em>Printemps/Été</em></h1>
+      <p class="lookbook-sub fade-up d1">Une collection pour ceux qui avancent — légère, libre, lumineuse.</p>
+    </div>
+    <div class="lb-grid">
+      <div class="lb-item fade-up" onclick="openProd(0)">
+        <div class="lb-img" style="min-height:543px;padding:0;overflow:hidden;background:#c5cdd5;">
+          <img src="images/E-shop Model _ Back View.png" alt="Veste Étoile" style="width:100%;height:100%;object-fit:cover;display:block;min-height:543px;">
+        </div>
+        <div class="lb-overlay">
+          <div class="lb-pname">Veste Étoile</div>
+          <div class="lb-pprice">149 €</div>
+          <button class="lb-see-btn" onclick="event.stopPropagation();openProd(0)">Voir le produit</button>
+        </div>
+      </div>
+      <div class="lb-item fade-up d1" onclick="openProd(2)">
+        <div class="lb-img" style="min-height:270px;padding:0;overflow:hidden;background:#f0ede5;">
+          <img src="images/Kunnaja Shirt _ 9_16 Lifestyle.png" alt="Chemise Tressée" style="width:100%;height:100%;object-fit:cover;display:block;min-height:270px;">
+        </div>
+        <div class="lb-overlay">
+          <div class="lb-pname">Chemise Tressée</div>
+          <div class="lb-pprice">109 €</div>
+          <button class="lb-see-btn" onclick="event.stopPropagation();openProd(2)">Voir le produit</button>
+        </div>
+      </div>
+      <div class="lb-item fade-up d2" onclick="openProd(1)">
+        <div class="lb-img" style="min-height:270px;padding:0;overflow:hidden;background:#c5d5e0;">
+          <img src="images/Outdoor Lookbook.png" alt="T-Shirt Entrelacé" style="width:100%;height:100%;object-fit:cover;display:block;min-height:270px;">
+        </div>
+        <div class="lb-overlay">
+          <div class="lb-pname">T-Shirt Entrelacé</div>
+          <div class="lb-pprice">89 €</div>
+          <button class="lb-see-btn" onclick="event.stopPropagation();openProd(1)">Voir le produit</button>
+        </div>
+      </div>
+      <div class="lb-item fade-up d3" onclick="openProd(3)">
+        <div class="lb-img" style="min-height:270px;padding:0;overflow:hidden;background:#c8cfc0;">
+          <img src="images/Side Profile Studio.png" alt="Cargo KJ" style="width:100%;height:100%;object-fit:cover;display:block;min-height:270px;">
+        </div>
+        <div class="lb-overlay">
+          <div class="lb-pname">Cargo KJ</div>
+          <div class="lb-pprice">129 €</div>
+          <button class="lb-see-btn" onclick="event.stopPropagation();openProd(3)">Voir le produit</button>
+        </div>
+      </div>
+      <div class="lb-item fade-up d4" onclick="openProd(4)">
+        <div class="lb-img" style="min-height:270px;padding:0;overflow:hidden;background:#d8d8d8;">
+          <img src="images/Male Model Shorts 2.png" alt="Short Entrelacé" style="width:100%;height:100%;object-fit:cover;display:block;min-height:270px;">
+        </div>
+        <div class="lb-overlay">
+          <div class="lb-pname">Short Entrelacé</div>
+          <div class="lb-pprice">89 €</div>
+          <button class="lb-see-btn" onclick="event.stopPropagation();openProd(4)">Voir le produit</button>
+        </div>
+      </div>
+    </div>
+    <footer class="site-footer" style="margin-top:3px">
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 Kunnaja. Tous droits réservés.</p>
+        <div class="footer-legal">
+          <a href="#">Mentions légales</a>
+          <a href="#">CGV</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       PAGE : NOTRE HISTOIRE
+  ═══════════════════════════════════════ -->
+  <div id="page-histoire" class="page">
+
+    <div class="histoire-hero">
+      <div class="histoire-left">
+        <div class="histoire-pattern"></div>
+        <h1 class="histoire-h">Notre<br><em>histoire</em></h1>
+      </div>
+      <div class="histoire-right">
+        <p class="eyebrow histoire-eyebrow">Bamako → Paris</p>
+        <p class="histoire-p">Kunnaja naît de l'histoire de Nansou — une femme née le 31 décembre à Bamako, dont la vie entière est portée par une seule force : <strong>l'ardeur</strong>.</p>
+        <p class="histoire-p">De la cour familiale malienne aux rues de Paris, elle traverse les épreuves avec une détermination tranquille. Elle apprend à coiffer dès l'enfance, soutient ses frères et sœurs, traverse un océan avec une seule valise et la langue française comme seul repère.</p>
+        <blockquote class="histoire-quote">« Peu importe la dureté du présent, un jour, ils réussiront à changer leur avenir. »</blockquote>
+        <p class="histoire-p">Kunnaja, c'est cette promesse habillée. Des pièces pour ceux qui avancent — sobres, élégantes, intemporelles.</p>
+      </div>
+    </div>
+
+    <div class="values-strip">
+      <div class="val-item">
+        <div class="val-num">01</div>
+        <div class="val-title">L'Ardeur</div>
+        <p class="val-text">L'ADN de la marque. Cette énergie qui fait avancer même quand le chemin est dur. Chaque pièce Kunnaja en est imprégnée.</p>
+      </div>
+      <div class="val-item">
+        <div class="val-num">02</div>
+        <div class="val-title">L'Authenticité</div>
+        <p class="val-text">Entre Bamako et Paris, Kunnaja assume ses racines. Des créations qui affirment une identité singulière et fière, sans imitation.</p>
+      </div>
+      <div class="val-item">
+        <div class="val-num">03</div>
+        <div class="val-title">La Sobriété</div>
+        <p class="val-text">Pas d'excès. Des lignes claires, des matières choisies, des silhouettes intemporelles qui traversent les saisons sans vieillir.</p>
+      </div>
+    </div>
+
+    <div class="nansou-strip">
+      <div class="nansou-left">
+        <p class="eyebrow" style="margin-bottom:18px">La fondatrice</p>
+        <h2 class="nansou-h">Nansou,<br><em>femme en mouvement.</em></h2>
+        <p class="histoire-p" style="max-width:420px">Animatrice, mère, bâtisseuse — Nansou a construit une maison pour sa famille au Mali tout en offrant un avenir à son fils à Paris. Kunnaja est la suite logique de cette vie de construction et d'ardeur.</p>
+        <button class="btn-solid" style="margin-top:32px" onclick="goTo('collection')">Découvrir la collection</button>
+      </div>
+      <div class="nansou-right">
+        <span class="nansou-img-lbl">Portrait Nansou</span>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 Kunnaja. Tous droits réservés.</p>
+        <div class="footer-legal">
+          <a href="#">Mentions légales</a>
+          <a href="#">CGV</a>
+          <a href="#">Confidentialité</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       PAGE : PANIER
+  ═══════════════════════════════════════ -->
+  <div id="page-panier" class="page">
+    <div class="panier-wrap">
+      <div class="panier-left">
+        <h1 class="panier-title"><em>Mon</em> panier</h1>
+        <div id="cart-lines"></div>
+        <div id="cart-empty" style="display:none">
+          <div class="cart-empty-state">
+            <div class="cart-empty-sym">◇</div>
+            <div class="cart-empty-t">Votre panier est vide</div>
+            <p class="cart-empty-p">Explorez notre collection printemps/été et trouvez vos pièces essentielles.</p>
+            <button class="btn-solid" onclick="goTo('collection')">Voir la collection</button>
+          </div>
+        </div>
+      </div>
+      <div class="panier-right">
+        <div class="summary-lbl">Récapitulatif de commande</div>
+        <div class="summary-row"><span>Sous-total</span><span id="subtotal">—</span></div>
+        <div class="summary-row"><span>Livraison</span><span id="livraison-txt">—</span></div>
+        <div class="summary-row total"><span>Total</span><span id="total-price">—</span></div>
+        <div class="promo-row">
+          <input class="promo-input" type="text" placeholder="Code promo">
+          <button class="promo-btn">Appliquer</button>
+        </div>
+        <button class="checkout-btn" onclick="goTo('checkout')">Procéder au paiement →</button>
+        <button class="continue-shop-btn" onclick="goTo('collection')">Continuer mes achats</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       PAGE : CHECKOUT
+  ═══════════════════════════════════════ -->
+  <div id="page-checkout" class="page">
+
+    <div class="checkout-wrap">
+
+      <!-- LEFT : FORMULAIRE -->
+      <div class="checkout-left">
+
+        <!-- Étapes -->
+        <div class="checkout-steps">
+          <div class="ck-step active" id="step-coordonnees">
+            <span class="ck-step-num">1</span>
+            <span class="ck-step-lbl">Coordonnées</span>
+          </div>
+          <div class="ck-step-sep"></div>
+          <div class="ck-step" id="step-livraison-nav">
+            <span class="ck-step-num">2</span>
+            <span class="ck-step-lbl">Livraison</span>
+          </div>
+          <div class="ck-step-sep"></div>
+          <div class="ck-step" id="step-paiement-nav">
+            <span class="ck-step-num">3</span>
+            <span class="ck-step-lbl">Paiement</span>
+          </div>
+        </div>
+
+        <!-- SECTION 1 : COORDONNÉES -->
+        <div class="ck-section" id="ck-sec-1">
+          <h2 class="ck-section-title">Coordonnées</h2>
+
+          <div class="ck-field-row">
+            <div class="ck-field">
+              <label class="ck-label">Prénom</label>
+              <input class="ck-input" type="text" placeholder="Nansou">
+            </div>
+            <div class="ck-field">
+              <label class="ck-label">Nom</label>
+              <input class="ck-input" type="text" placeholder="Konaté">
+            </div>
+          </div>
+          <div class="ck-field">
+            <label class="ck-label">Adresse e-mail</label>
+            <input class="ck-input" type="email" placeholder="nansou@kunnaja.com">
+          </div>
+          <div class="ck-field">
+            <label class="ck-label">Téléphone</label>
+            <input class="ck-input" type="tel" placeholder="+33 6 XX XX XX XX">
+          </div>
+
+          <div class="ck-divider"></div>
+
+          <h2 class="ck-section-title">Adresse de livraison</h2>
+          <div class="ck-field">
+            <label class="ck-label">Adresse</label>
+            <input class="ck-input" type="text" placeholder="12 rue de la Roquette">
+          </div>
+          <div class="ck-field">
+            <label class="ck-label">Complément d'adresse <span style="font-weight:300;opacity:0.5">(optionnel)</span></label>
+            <input class="ck-input" type="text" placeholder="Appartement, bâtiment…">
+          </div>
+          <div class="ck-field-row">
+            <div class="ck-field">
+              <label class="ck-label">Code postal</label>
+              <input class="ck-input" type="text" placeholder="75011">
+            </div>
+            <div class="ck-field" style="flex:2">
+              <label class="ck-label">Ville</label>
+              <input class="ck-input" type="text" placeholder="Paris">
+            </div>
+          </div>
+          <div class="ck-field">
+            <label class="ck-label">Pays</label>
+            <select class="ck-input ck-select">
+              <option>France</option>
+              <option>Belgique</option>
+              <option>Suisse</option>
+              <option>Canada</option>
+              <option>Mali</option>
+              <option>Sénégal</option>
+              <option>Côte d'Ivoire</option>
+            </select>
+          </div>
+
+          <button class="ck-next-btn" onclick="ckGoStep(2)">Continuer vers la livraison →</button>
+          <button class="ck-back-link" onclick="goTo('panier')">← Retour au panier</button>
+        </div>
+
+        <!-- SECTION 2 : LIVRAISON -->
+        <div class="ck-section" id="ck-sec-2" style="display:none">
+          <h2 class="ck-section-title">Mode de livraison</h2>
+
+          <div class="ck-shipping-options">
+            <label class="ck-ship-opt selected" id="ship-standard">
+              <div class="ck-ship-radio">
+                <div class="ck-ship-radio-inner"></div>
+              </div>
+              <div class="ck-ship-info">
+                <div class="ck-ship-name">Livraison standard</div>
+                <div class="ck-ship-delay">3 à 5 jours ouvrés — Colissimo</div>
+              </div>
+              <div class="ck-ship-price" id="ship-std-price">Offerte</div>
+              <input type="radio" name="shipping" value="standard" checked style="display:none" onchange="updateShipping()">
+            </label>
+
+            <label class="ck-ship-opt" id="ship-express">
+              <div class="ck-ship-radio">
+                <div class="ck-ship-radio-inner"></div>
+              </div>
+              <div class="ck-ship-info">
+                <div class="ck-ship-name">Livraison express</div>
+                <div class="ck-ship-delay">24 à 48h — Chronopost</div>
+              </div>
+              <div class="ck-ship-price">+9 €</div>
+              <input type="radio" name="shipping" value="express" style="display:none" onchange="updateShipping()">
+            </label>
+
+            <label class="ck-ship-opt" id="ship-relay">
+              <div class="ck-ship-radio">
+                <div class="ck-ship-radio-inner"></div>
+              </div>
+              <div class="ck-ship-info">
+                <div class="ck-ship-name">Point relais</div>
+                <div class="ck-ship-delay">4 à 6 jours ouvrés — Mondial Relay</div>
+              </div>
+              <div class="ck-ship-price">+3 €</div>
+              <input type="radio" name="shipping" value="relay" style="display:none" onchange="updateShipping()">
+            </label>
+          </div>
+
+          <button class="ck-next-btn" onclick="ckGoStep(3)">Continuer vers le paiement →</button>
+          <button class="ck-back-link" onclick="ckGoStep(1)">← Retour aux coordonnées</button>
+        </div>
+
+        <!-- SECTION 3 : PAIEMENT -->
+        <div class="ck-section" id="ck-sec-3" style="display:none">
+          <h2 class="ck-section-title">Paiement sécurisé</h2>
+
+          <div class="ck-secure-badge">
+            <span class="ck-secure-icon">🔒</span>
+            <span>Paiement 100% sécurisé — SSL</span>
+          </div>
+
+          <div class="ck-pay-methods">
+            <button class="ck-pay-tab on" onclick="selPayMethod(this, 'card')">Carte bancaire</button>
+            <button class="ck-pay-tab" onclick="selPayMethod(this, 'paypal')">PayPal</button>
+          </div>
+
+          <!-- Carte -->
+          <div id="pay-card">
+            <div class="ck-field">
+              <label class="ck-label">Numéro de carte</label>
+              <div class="ck-card-input-wrap">
+                <input class="ck-input" type="text" placeholder="1234  5678  9012  3456" maxlength="19" oninput="formatCard(this)">
+                <div class="ck-card-icons">
+                  <span class="ck-card-icon">VISA</span>
+                  <span class="ck-card-icon">MC</span>
+                </div>
+              </div>
+            </div>
+            <div class="ck-field">
+              <label class="ck-label">Nom sur la carte</label>
+              <input class="ck-input" type="text" placeholder="NANSOU KONATE">
+            </div>
+            <div class="ck-field-row">
+              <div class="ck-field">
+                <label class="ck-label">Date d'expiration</label>
+                <input class="ck-input" type="text" placeholder="MM / AA" maxlength="7" oninput="formatExpiry(this)">
+              </div>
+              <div class="ck-field">
+                <label class="ck-label">CVV</label>
+                <input class="ck-input" type="text" placeholder="•••" maxlength="3">
+              </div>
+            </div>
+          </div>
+
+          <!-- PayPal -->
+          <div id="pay-paypal" style="display:none">
+            <div class="ck-paypal-block">
+              <div class="ck-paypal-logo">PayPal</div>
+              <p class="ck-paypal-p">Vous serez redirigé vers PayPal pour finaliser votre paiement de manière sécurisée.</p>
+            </div>
+          </div>
+
+          <button class="ck-confirm-btn" onclick="confirmOrder()">
+            Confirmer ma commande — <span id="ck-total-display">—</span>
+          </button>
+          <button class="ck-back-link" onclick="ckGoStep(2)">← Retour à la livraison</button>
+
+          <div class="ck-reassurance">
+            <div class="ck-reassur-item">
+              <span>↩</span> Retours sous 30 jours
+            </div>
+            <div class="ck-reassur-item">
+              <span>✦</span> Livraison offerte dès 80 €
+            </div>
+            <div class="ck-reassur-item">
+              <span>◎</span> Service client disponible
+            </div>
+          </div>
+        </div>
+
+        <!-- CONFIRMATION -->
+        <div class="ck-section" id="ck-sec-confirm" style="display:none">
+          <div class="ck-confirm-screen">
+            <div class="ck-confirm-icon">✦</div>
+            <h2 class="ck-confirm-title">Commande confirmée !</h2>
+            <p class="ck-confirm-sub">Merci pour votre achat. Un e-mail de confirmation vous a été envoyé.</p>
+            <div class="ck-confirm-num">Commande n° KNJ-<span id="order-num">—</span></div>
+            <p class="ck-confirm-p">Votre commande sera expédiée sous 1 à 2 jours ouvrés. Vous recevrez un lien de suivi par e-mail dès l'expédition.</p>
+            <button class="btn-solid" style="margin-top:36px" onclick="goTo('accueil')">Retour à l'accueil</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT : RÉCAP COMMANDE -->
+      <div class="checkout-right">
+        <div class="ck-recap-title">Votre commande</div>
+        <div id="ck-recap-lines">
+          <!-- filled dynamically -->
+        </div>
+        <div class="ck-recap-divider"></div>
+        <div class="ck-recap-row"><span>Sous-total</span><span id="ck-subtotal">—</span></div>
+        <div class="ck-recap-row"><span>Livraison</span><span id="ck-livraison">—</span></div>
+        <div class="ck-recap-row ck-recap-total"><span>Total</span><span id="ck-total">—</span></div>
+        <div class="ck-recap-logo">Kunnaja</div>
+        <p class="ck-recap-tagline">L'ardeur comme signature.</p>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- ═══════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════ -->
+<script>
+/* ── DATA PRODUITS ── */
+const PRODUCTS = [
+  {
+    name: 'Veste Étoile', price: 149,
+    subtitle: 'Undercover Collection',
+    desc: 'Veste légère en coton twill, fermeture zippée centrale. Broderie double étoile satin au dos, monogramme KJ calligraphique ton-sur-ton. La pièce signature de la collection Kunnaja.',
+    colors: [{ hex: '#5a6a7a', label: 'Bleu-gris' }, { hex: '#29150B', label: 'Brun nuit' }],
+    details: { 'Matière': '100% coton twill, 240g/m²', 'Coupe': 'Regular fit', 'Entretien': 'Lavage 30°C', 'Origine': 'Portugal', 'Broderie': 'Satin Stitch, fil polyester mat' },
+    imgs: ['images/E-shop Model _ Back View.png', 'images/E-shop Model _ 3_4 Pose.png', 'images/E-shop Model _ Urban Editorial.png']
+  },
+  {
+    name: 'T-Shirt Entrelacé', price: 89,
+    subtitle: 'Undercover Collection',
+    desc: '260g/m² heavy cotton jersey, col rond, épaules tombantes, coupe oversize. Broderie intertwined rope KJ au bas du vêtement — un secret de marque dans les étoiles.',
+    colors: [{ hex: '#4a7a9b', label: 'Bleu 68' }, { hex: '#F5EFE0', label: 'Crème', border: true }],
+    details: { 'Matière': '100% coton jersey, 260g/m²', 'Coupe': 'Oversize', 'Entretien': 'Lavage 40°C', 'Origine': 'Portugal', 'Broderie': 'Chain-stitch, fil mat' },
+    imgs: ['images/Outdoor Lookbook.png', 'images/Back View Shot.png', 'images/3_4 Minimalist Shot.png']
+  },
+  {
+    name: 'Chemise Tressée', price: 109,
+    subtitle: 'Collection Printemps/Été',
+    desc: 'Chemise manches courtes en coton oxford blanc, col à pointes. Broderie braid & monogramme KJ sur la poche poitrine. Liseré noir en finition de manche — élégance discrète.',
+    colors: [{ hex: '#FFFFFF', label: 'Blanc', border: true }, { hex: '#F5EFE0', label: 'Crème', border: true }],
+    details: { 'Matière': '100% coton oxford', 'Coupe': 'Regular fit', 'Entretien': 'Lavage 30°C', 'Origine': 'Portugal', 'Broderie': 'Point chaîne, fil noir' },
+    imgs: ['images/Kunnaja Shirt _ 9_16 Lifestyle.png', 'images/Kunnaja Shirt _ 9_16 Beige.png', 'images/Kunnaja Shirt _ 9_16 Editorial.png']
+  },
+  {
+    name: 'Cargo KJ', price: 129,
+    subtitle: 'Collection Printemps/Été',
+    desc: 'Cargo en coton kaki, coupe relaxed. 6 poches fonctionnelles, ceinture élastiquée, boutons dorés. Broderie rope KJ sur la poche latérale — fonctionnel et identitaire.',
+    colors: [{ hex: '#7a8c6a', label: 'Kaki' }, { hex: '#29150B', label: 'Brun nuit' }],
+    details: { 'Matière': '100% coton twill', 'Coupe': 'Relaxed', 'Entretien': 'Lavage 30°C', 'Origine': 'Tunisie', 'Broderie': 'Point chaîne, ton-sur-ton' },
+    imgs: ['images/Side Profile Studio.png', 'images/Outdoor Lifestyle.png', 'images/Urban Street Look.png']
+  },
+  {
+    name: 'Short Entrelacé', price: 89,
+    subtitle: 'Undercover Collection',
+    desc: 'Short en molleton gris chiné 300g/m², coupe mi-cuisse, ceinture à cordon. Broderie intertwined rope + monogramme KJ — le confort signature de la collection.',
+    colors: [{ hex: '#b0b0b0', label: 'Gris chiné' }, { hex: '#29150B', label: 'Brun nuit' }],
+    details: { 'Matière': '60% coton, 40% polyester, 300g/m²', 'Coupe': 'Regular', 'Entretien': 'Lavage 30°C', 'Origine': 'Tunisie', 'Broderie': 'Chain-stitch, fil mat' },
+    imgs: ['images/Male Model Shorts 2.png', 'images/Male Model Shorts 3.png', 'images/Male Model Shorts 4.png']
+  }
+];
+
+/* ── CART STATE ── */
+let cart = [];
+let currentProdIdx = 0;
+
+/* ── NAVIGATION ── */
+function goTo(pageId) {
+  const current = document.querySelector('.page.visible');
+  if (current) {
+    current.classList.remove('visible');
+    setTimeout(() => { current.classList.remove('active'); activate(pageId); }, 90);
+  } else {
+    const a = document.querySelector('.page.active');
+    if (a) a.classList.remove('active');
+    activate(pageId);
+  }
+  window.scrollTo(0, 0);
+  // nav active state
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const nl = document.getElementById('nl-' + pageId);
+  if (nl) nl.classList.add('active');
+}
+
+function activate(pageId) {
+  const p = document.getElementById('page-' + pageId);
+  if (!p) return;
+  p.classList.add('active');
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    p.classList.add('visible');
+    observeFadeUps(p);
+    if (pageId === 'checkout') {
+      ckGoStep(1);
+      renderCheckout();
+    }
+  }));
+}
+
+/* ── SCROLL NAV SHADOW ── */
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 10);
+});
+
+/* ── FADE-UP ON SCROLL ── */
+function observeFadeUps(root) {
+  const els = root.querySelectorAll('.fade-up');
+  if (!els.length) return;
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  els.forEach(el => { el.classList.remove('in'); obs.observe(el); });
+}
+
+/* ── FILTER COLLECTION ── */
+function filterProd(cat, btn) {
+  document.querySelectorAll('.ftab').forEach(t => t.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.prod-card').forEach(c => {
+    c.style.display = (cat === 'tous' || c.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+
+/* ── FICHE PRODUIT ── */
+function openProd(idx) {
+  currentProdIdx = idx;
+  const p = PRODUCTS[idx];
+
+  document.getElementById('bread-name').textContent = p.name;
+
+  const nameEl = document.getElementById('prod-full-name');
+  const parts = p.name.split(' ');
+  nameEl.innerHTML = '<em>' + parts[0] + '</em> ' + parts.slice(1).join(' ');
+
+  document.getElementById('prod-full-price').textContent = p.price + ' €';
+  document.getElementById('prod-full-desc').textContent = p.desc;
+
+  // Real images
+  if (p.imgs && p.imgs.length) {
+    document.getElementById('gal-img-main').src = p.imgs[0];
+    for (let i = 0; i < 3; i++) {
+      const th = document.getElementById('gal-t' + i);
+      if (th) th.src = p.imgs[i] || p.imgs[0];
+    }
+  }
+  document.querySelectorAll('.gal-thumb').forEach((t, i) => t.classList.toggle('sel', i === 0));
+
+  // subtitle badge
+  const subEl = document.getElementById('prod-subtitle');
+  if (subEl) subEl.textContent = p.subtitle || '';
+
+  // colors
+  const colRow = document.getElementById('prod-colors');
+  colRow.innerHTML = p.colors.map((c, i) =>
+    `<div class="cswatch${i === 0 ? ' sel' : ''}"
+         style="background:${c.hex};${c.border ? 'border:1px solid rgba(41,21,11,0.35)' : ''}"
+         title="${c.label}"
+         onclick="selColor(this, '${c.label}')"></div>`
+  ).join('');
+  document.getElementById('color-name').textContent = p.colors[0].label;
+
+  // composition accordion
+  const compo = document.getElementById('acc-compo');
+  compo.innerHTML = Object.entries(p.details).map(([k, v]) =>
+    `<div class="detail-row"><span class="detail-k">${k}</span><span class="detail-v">${v}</span></div>`
+  ).join('');
+
+  document.querySelectorAll('.size-btn').forEach((b, i) => { b.classList.toggle('sel', i === 1); });
+  document.getElementById('prod-atc-btn').onclick = () => addToCart(idx);
+
+  goTo('produit');
+}
+
+function selSize(btn) {
+  if (btn.classList.contains('out')) return;
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+function selColor(el, label) {
+  document.querySelectorAll('.cswatch').forEach(s => s.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById('color-name').textContent = label;
+}
+
+function selThumb(el, imgIdx) {
+  document.querySelectorAll('.gal-thumb').forEach(t => t.classList.remove('sel'));
+  el.classList.add('sel');
+  const p = PRODUCTS[currentProdIdx];
+  if (p.imgs && p.imgs[imgIdx]) {
+    document.getElementById('gal-img-main').src = p.imgs[imgIdx];
+  }
+}
+
+function toggleAcc(header) {
+  const acc = header.parentElement;
+  acc.classList.toggle('open');
+}
+
+/* ── CART ── */
+function addToCart(idx) {
+  const p = PRODUCTS[idx];
+  const ex = cart.find(i => i.idx === idx);
+  if (ex) ex.qty++;
+  else cart.push({ idx, name: p.name, price: p.price, qty: 1 });
+  renderCart();
+  showToast(p.name + ' ajouté au panier');
+}
+
+function updateQty(idx, delta) {
+  const item = cart.find(i => i.idx === idx);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(i => i.idx !== idx);
+  renderCart();
+}
+
+function renderCart() {
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+
+  // badge
+  const badge = document.getElementById('cart-badge');
+  badge.textContent = count;
+  badge.style.display = count > 0 ? 'inline-block' : 'none';
+
+  // summary
+  document.getElementById('subtotal').textContent = total + ' €';
+  document.getElementById('livraison-txt').textContent = total >= 80 ? 'Offerte' : '5 €';
+  const finalTotal = total >= 80 ? total : total + 5;
+  document.getElementById('total-price').textContent = (cart.length ? finalTotal : '—') + (cart.length ? ' €' : '');
+
+  // lines
+  const linesEl = document.getElementById('cart-lines');
+  const emptyEl = document.getElementById('cart-empty');
+
+  if (cart.length === 0) {
+    linesEl.innerHTML = '';
+    emptyEl.style.display = 'block';
+    document.getElementById('subtotal').textContent = '—';
+    document.getElementById('livraison-txt').textContent = '—';
+    return;
+  }
+  emptyEl.style.display = 'none';
+  linesEl.innerHTML = cart.map(item => `
+    <div class="cart-line">
+      <div class="cart-line-img">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect x="1" y="1" width="30" height="30" stroke="rgba(245,239,224,0.25)" stroke-width="0.5"/>
+        </svg>
+      </div>
+      <div class="cart-line-body">
+        <div class="cart-line-name">${item.name}</div>
+        <div class="cart-line-variant">Taille : S &nbsp;·&nbsp; Brun nuit</div>
+        <div class="cart-line-foot">
+          <div class="qty-ctrl">
+            <button class="qbtn" onclick="updateQty(${item.idx}, -1)">−</button>
+            <span>${item.qty}</span>
+            <button class="qbtn" onclick="updateQty(${item.idx}, 1)">+</button>
+          </div>
+          <span class="cart-line-price">${item.price * item.qty} €</span>
+        </div>
+        <button class="remove-btn" onclick="updateQty(${item.idx}, -${item.qty})">Retirer</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ── TOAST ── */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+/* ── INIT ── */
+document.addEventListener('DOMContentLoaded', () => {
+  activate('accueil');
+  renderCart();
+  // initial fade-ups for accueil
+  setTimeout(() => observeFadeUps(document.getElementById('page-accueil')), 120);
+});
+/* ── MOBILE MENU ── */
+function toggleMobileMenu() {
+  const overlay = document.getElementById('nav-mobile-overlay');
+  const btn = document.getElementById('nav-hamburger');
+  overlay.classList.toggle('open');
+  btn.classList.toggle('open');
+  document.body.style.overflow = overlay.classList.contains('open') ? 'hidden' : '';
+}
+
+function mobileGoTo(page) {
+  const overlay = document.getElementById('nav-mobile-overlay');
+  const btn = document.getElementById('nav-hamburger');
+  overlay.classList.remove('open');
+  btn.classList.remove('open');
+  document.body.style.overflow = '';
+  goTo(page);
+}
+
+
+let ckStep = 1;
+let shippingExtra = 0;
+
+function renderCheckout() {
+  // recap lines
+  const lines = document.getElementById('ck-recap-lines');
+  if (!lines) return;
+  const cartTotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+
+  if (cart.length === 0) {
+    lines.innerHTML = '<p style="font-family:var(--sans);font-size:14px;font-weight:300;color:var(--muted);padding:12px 0">Votre panier est vide.</p>';
+  } else {
+    lines.innerHTML = cart.map(item => `
+      <div class="ck-recap-line">
+        <div class="ck-recap-line-img"></div>
+        <div class="ck-recap-line-body">
+          <div class="ck-recap-line-name">${item.name}</div>
+          <div class="ck-recap-line-qty">Qté : ${item.qty}</div>
+        </div>
+        <div class="ck-recap-line-price">${item.price * item.qty} €</div>
+      </div>
+    `).join('');
+  }
+
+  const livFree = cartTotal >= 80;
+  const livPrice = livFree ? 0 : 5;
+  const total = cartTotal + livPrice + shippingExtra;
+
+  document.getElementById('ck-subtotal').textContent = cartTotal + ' €';
+  document.getElementById('ck-livraison').textContent = (livFree && shippingExtra === 0) ? 'Offerte' : (livPrice + shippingExtra) + ' €';
+  document.getElementById('ck-total').textContent = total + ' €';
+
+  const dispEl = document.getElementById('ck-total-display');
+  if (dispEl) dispEl.textContent = total + ' €';
+}
+
+function ckGoStep(n) {
+  // update step indicators
+  [1,2,3].forEach(i => {
+    const stepEl = document.getElementById('step-' + ['coordonnees','livraison-nav','paiement-nav'][i-1]);
+    if (!stepEl) return;
+    stepEl.classList.remove('active','done');
+    if (i === n) stepEl.classList.add('active');
+    else if (i < n) stepEl.classList.add('done');
+  });
+
+  // show/hide sections
+  [1,2,3].forEach(i => {
+    const sec = document.getElementById('ck-sec-' + i);
+    if (sec) sec.style.display = (i === n) ? 'block' : 'none';
+  });
+
+  ckStep = n;
+  // scroll top of checkout-left
+  document.querySelector('.checkout-left').scrollTop = 0;
+  window.scrollTo(0,0);
+}
+
+function selPayMethod(btn, method) {
+  document.querySelectorAll('.ck-pay-tab').forEach(t => t.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('pay-card').style.display = method === 'card' ? 'block' : 'none';
+  document.getElementById('pay-paypal').style.display = method === 'paypal' ? 'block' : 'none';
+}
+
+function updateShipping() {
+  const opts = document.querySelectorAll('.ck-ship-opt');
+  opts.forEach(opt => {
+    const radio = opt.querySelector('input[type=radio]');
+    opt.classList.toggle('selected', radio && radio.checked);
+  });
+  // price recalc
+  const sel = document.querySelector('input[name="shipping"]:checked');
+  shippingExtra = sel ? (sel.value === 'express' ? 9 : sel.value === 'relay' ? 3 : 0) : 0;
+  renderCheckout();
+}
+
+// Shipping option click
+document.addEventListener('click', function(e) {
+  const opt = e.target.closest('.ck-ship-opt');
+  if (!opt) return;
+  const radio = opt.querySelector('input[type=radio]');
+  if (radio) {
+    radio.checked = true;
+    updateShipping();
+  }
+});
+
+function confirmOrder() {
+  // hide all sections
+  [1,2,3].forEach(i => {
+    const s = document.getElementById('ck-sec-' + i);
+    if (s) s.style.display = 'none';
+  });
+  const confirmSec = document.getElementById('ck-sec-confirm');
+  if (confirmSec) confirmSec.style.display = 'block';
+  // generate order number
+  const num = 'KNJ-' + Math.floor(10000 + Math.random() * 90000);
+  document.getElementById('order-num').textContent = num;
+  // hide nav badge / clear cart
+  cart = [];
+  renderCart();
+  window.scrollTo(0,0);
+}
+
+function formatCard(input) {
+  let v = input.value.replace(/\D/g,'').substring(0,16);
+  input.value = v.replace(/(.{4})/g,'$1  ').trim();
+}
+
+function formatExpiry(input) {
+  let v = input.value.replace(/\D/g,'').substring(0,4);
+  if (v.length >= 2) v = v.substring(0,2) + ' / ' + v.substring(2);
+  input.value = v;
+}
+
+</script>
+
+</body>
+</html>
