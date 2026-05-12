@@ -131,7 +131,6 @@ ul { list-style: none; }
 }
 .nav-icon-btn:hover { color: var(--or); }
 
-/* Hamburger */
 .nav-hamburger {
   display: none;
   flex-direction: column;
@@ -154,7 +153,6 @@ ul { list-style: none; }
 .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
 .nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
-/* Mobile menu overlay */
 .nav-mobile-overlay {
   position: fixed;
   inset: 0;
@@ -675,25 +673,6 @@ main { padding-top: 68px; }
   overflow: hidden;
   position: relative;
 }
-.gal-pattern {
-  position: absolute;
-  inset: 0;
-  opacity: 0.05;
-  background-image: repeating-linear-gradient(
-    -45deg,
-    var(--or) 0, var(--or) 1px,
-    transparent 0, transparent 22px
-  );
-}
-.gal-label {
-  font-family: var(--serif);
-  font-size: 11px;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: rgba(212,175,55,0.35);
-  position: relative;
-  z-index: 1;
-}
 .gal-thumbs { display: flex; gap: 8px; }
 .gal-thumb {
   flex: 1;
@@ -1035,7 +1014,6 @@ main { padding-top: 68px; }
 .histoire-p strong { font-weight: 500; color: var(--brun); }
 .histoire-quote {
   border-left: 2px solid var(--or);
-  border-radius: 0;
   padding-left: 22px;
   margin: 30px 0;
   font-family: var(--serif);
@@ -1473,9 +1451,6 @@ main { padding-top: 68px; }
 .d4 { transition-delay: 0.4s; }
 
 /* ═══════════════════════════════════════════
-   RESPONSIVE (basique)
-═══════════════════════════════════════════ */
-/* ═══════════════════════════════════════════
    PAGE — CHECKOUT
 ═══════════════════════════════════════════ */
 .checkout-wrap {
@@ -1495,7 +1470,6 @@ main { padding-top: 68px; }
   top: 68px;
 }
 
-/* Steps */
 .checkout-steps {
   display: flex;
   align-items: center;
@@ -1524,16 +1498,8 @@ main { padding-top: 68px; }
   color: var(--brun);
   transition: all 0.3s;
 }
-.ck-step.active .ck-step-num {
-  background: var(--brun);
-  color: var(--creme);
-  border-color: var(--brun);
-}
-.ck-step.done .ck-step-num {
-  background: var(--or);
-  color: var(--brun);
-  border-color: var(--or);
-}
+.ck-step.active .ck-step-num { background: var(--brun); color: var(--creme); border-color: var(--brun); }
+.ck-step.done .ck-step-num { background: var(--or); color: var(--brun); border-color: var(--or); }
 .ck-step-lbl {
   font-family: var(--sans);
   font-size: 11px;
@@ -1549,7 +1515,6 @@ main { padding-top: 68px; }
   margin: 0 14px;
 }
 
-/* Section title */
 .ck-section-title {
   font-family: var(--serif);
   font-size: 28px;
@@ -1559,17 +1524,13 @@ main { padding-top: 68px; }
   line-height: 1.1;
 }
 
-/* Fields */
 .ck-field {
   display: flex;
   flex-direction: column;
   gap: 8px;
   margin-bottom: 18px;
 }
-.ck-field-row {
-  display: flex;
-  gap: 14px;
-}
+.ck-field-row { display: flex; gap: 14px; }
 .ck-field-row .ck-field { flex: 1; }
 .ck-label {
   font-family: var(--sans);
@@ -1593,10 +1554,7 @@ main { padding-top: 68px; }
   appearance: none;
   -webkit-appearance: none;
 }
-.ck-input:focus {
-  border-color: rgba(212,175,55,0.55);
-  background: rgba(212,175,55,0.04);
-}
+.ck-input:focus { border-color: rgba(212,175,55,0.55); background: rgba(212,175,55,0.04); }
 .ck-input::placeholder { color: rgba(122,102,80,0.45); }
 .ck-select {
   cursor: pointer;
@@ -1606,13 +1564,8 @@ main { padding-top: 68px; }
   padding-right: 36px;
 }
 
-.ck-divider {
-  height: 0.5px;
-  background: rgba(41,21,11,0.1);
-  margin: 32px 0;
-}
+.ck-divider { height: 0.5px; background: rgba(41,21,11,0.1); margin: 32px 0; }
 
-/* Shipping options */
 .ck-shipping-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 32px; }
 .ck-ship-opt {
   display: flex;
@@ -1624,10 +1577,7 @@ main { padding-top: 68px; }
   transition: all 0.2s;
 }
 .ck-ship-opt:hover { border-color: rgba(212,175,55,0.5); background: rgba(212,175,55,0.03); }
-.ck-ship-opt.selected {
-  border-color: var(--or);
-  background: rgba(212,175,55,0.06);
-}
+.ck-ship-opt.selected { border-color: var(--or); background: rgba(212,175,55,0.06); }
 .ck-ship-radio {
   width: 18px; height: 18px;
   border-radius: 50%;
@@ -1648,28 +1598,10 @@ main { padding-top: 68px; }
 }
 .ck-ship-opt.selected .ck-ship-radio-inner { opacity: 1; }
 .ck-ship-info { flex: 1; }
-.ck-ship-name {
-  font-family: var(--sans);
-  font-size: 15px;
-  font-weight: 400;
-  color: var(--brun);
-  margin-bottom: 2px;
-}
-.ck-ship-delay {
-  font-family: var(--sans);
-  font-size: 12px;
-  font-weight: 300;
-  color: var(--muted);
-  letter-spacing: 0.03em;
-}
-.ck-ship-price {
-  font-family: var(--serif);
-  font-size: 16px;
-  color: var(--brun);
-  white-space: nowrap;
-}
+.ck-ship-name { font-family: var(--sans); font-size: 15px; font-weight: 400; color: var(--brun); margin-bottom: 2px; }
+.ck-ship-delay { font-family: var(--sans); font-size: 12px; font-weight: 300; color: var(--muted); letter-spacing: 0.03em; }
+.ck-ship-price { font-family: var(--serif); font-size: 16px; color: var(--brun); white-space: nowrap; }
 
-/* Payment */
 .ck-secure-badge {
   display: flex;
   align-items: center;
@@ -1726,23 +1658,9 @@ main { padding-top: 68px; }
   text-align: center;
   margin-bottom: 24px;
 }
-.ck-paypal-logo {
-  font-family: var(--serif);
-  font-size: 28px;
-  font-weight: 400;
-  color: #003087;
-  margin-bottom: 12px;
-  font-style: italic;
-}
-.ck-paypal-p {
-  font-family: var(--sans);
-  font-size: 14px;
-  font-weight: 300;
-  color: var(--muted);
-  line-height: 1.7;
-}
+.ck-paypal-logo { font-family: var(--serif); font-size: 28px; font-weight: 400; color: #003087; margin-bottom: 12px; font-style: italic; }
+.ck-paypal-p { font-family: var(--sans); font-size: 14px; font-weight: 300; color: var(--muted); line-height: 1.7; }
 
-/* CTA buttons */
 .ck-next-btn {
   width: 100%;
   background: var(--brun);
@@ -1795,7 +1713,6 @@ main { padding-top: 68px; }
 }
 .ck-back-link:hover { color: var(--or); }
 
-/* Reassurance */
 .ck-reassurance {
   display: flex;
   gap: 24px;
@@ -1815,11 +1732,7 @@ main { padding-top: 68px; }
   line-height: 1.4;
 }
 
-/* Confirmation screen */
-.ck-confirm-screen {
-  text-align: center;
-  padding: 40px 0 80px;
-}
+.ck-confirm-screen { text-align: center; padding: 40px 0 80px; }
 .ck-confirm-icon {
   font-family: var(--serif);
   font-size: 56px;
@@ -1832,22 +1745,8 @@ main { padding-top: 68px; }
   0%, 100% { opacity: 1; transform: scale(1); }
   50%       { opacity: 0.7; transform: scale(1.08); }
 }
-.ck-confirm-title {
-  font-family: var(--serif);
-  font-size: 40px;
-  font-weight: 400;
-  color: var(--brun);
-  margin-bottom: 14px;
-  font-style: italic;
-}
-.ck-confirm-sub {
-  font-family: var(--sans);
-  font-size: 15px;
-  font-weight: 300;
-  color: var(--muted);
-  margin-bottom: 28px;
-  line-height: 1.7;
-}
+.ck-confirm-title { font-family: var(--serif); font-size: 40px; font-weight: 400; color: var(--brun); margin-bottom: 14px; font-style: italic; }
+.ck-confirm-sub { font-family: var(--sans); font-size: 15px; font-weight: 300; color: var(--muted); margin-bottom: 28px; line-height: 1.7; }
 .ck-confirm-num {
   font-family: var(--sans);
   font-size: 12px;
@@ -1860,103 +1759,292 @@ main { padding-top: 68px; }
   display: inline-block;
   margin-bottom: 20px;
 }
-.ck-confirm-p {
-  font-family: var(--sans);
-  font-size: 14px;
-  font-weight: 300;
-  color: var(--muted);
-  max-width: 420px;
-  margin: 0 auto;
-  line-height: 1.75;
+.ck-confirm-p { font-family: var(--sans); font-size: 14px; font-weight: 300; color: var(--muted); max-width: 420px; margin: 0 auto; line-height: 1.75; }
+
+.ck-recap-title { font-family: var(--sans); font-size: 10px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--brun); margin-bottom: 24px; }
+.ck-recap-line { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 0.5px solid rgba(41,21,11,0.07); }
+.ck-recap-line-img { width: 56px; height: 68px; background: var(--brun2); opacity: 0.5; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.ck-recap-line-body { flex: 1; }
+.ck-recap-line-name { font-family: var(--serif); font-size: 16px; color: var(--brun); margin-bottom: 2px; }
+.ck-recap-line-qty { font-family: var(--sans); font-size: 11px; font-weight: 300; color: var(--muted); }
+.ck-recap-line-price { font-family: var(--serif); font-size: 16px; color: var(--brun); white-space: nowrap; }
+.ck-recap-divider { height: 0.5px; background: rgba(41,21,11,0.12); margin: 20px 0; }
+.ck-recap-row { display: flex; justify-content: space-between; font-family: var(--sans); font-size: 13px; font-weight: 300; color: var(--muted); padding: 6px 0; }
+.ck-recap-total { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--brun); border-top: 0.5px solid rgba(41,21,11,0.15); margin-top: 8px; padding-top: 16px; }
+.ck-recap-logo { font-family: var(--serif); font-size: 20px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(41,21,11,0.15); margin-top: 36px; margin-bottom: 6px; }
+.ck-recap-tagline { font-family: var(--sans); font-size: 11px; font-weight: 300; font-style: italic; color: rgba(41,21,11,0.3); letter-spacing: 0.06em; }
+
+/* ═══════════════════════════════════════════
+   POPUP BIENVENUE — SLIDE-IN BAS DROITE
+═══════════════════════════════════════════ */
+#welcome-popup {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  width: 340px;
+  background: var(--creme);
+  border: 0.5px solid rgba(41,21,11,0.12);
+  box-shadow: 0 20px 60px rgba(41,21,11,0.18), 0 4px 16px rgba(41,21,11,0.08);
+  z-index: 500;
+  transform: translateY(calc(100% + 64px));
+  opacity: 0;
+  transition: transform 0.65s cubic-bezier(0.34,1.26,0.64,1), opacity 0.45s ease;
+  pointer-events: none;
+  overflow: hidden;
+}
+#welcome-popup.visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: all;
+}
+#welcome-popup.hiding {
+  transform: translateY(calc(100% + 64px));
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.55,0,1,0.45), opacity 0.28s ease;
 }
 
-/* Recap right */
-.ck-recap-title {
-  font-family: var(--sans);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--brun);
-  margin-bottom: 24px;
+/* Bande dorée supérieure */
+.wp-gold-strip {
+  height: 3px;
+  background: linear-gradient(90deg, var(--or), #e8c84a, var(--or));
+  width: 100%;
 }
-.ck-recap-line {
+
+/* Corps */
+.wp-body {
+  padding: 22px 22px 20px;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Avatar + message */
+.wp-top {
+  display: flex;
+  align-items: flex-start;
   gap: 14px;
-  padding: 12px 0;
-  border-bottom: 0.5px solid rgba(41,21,11,0.07);
+  margin-bottom: 16px;
+  width: 100%;
 }
-.ck-recap-line-img {
-  width: 56px; height: 68px;
-  background: var(--brun2);
-  opacity: 0.5;
+
+.wp-avatar-wrap {
+  position: relative;
   flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
-.ck-recap-line-body { flex: 1; }
-.ck-recap-line-name {
-  font-family: var(--serif);
-  font-size: 16px;
-  color: var(--brun);
-  margin-bottom: 2px;
+.wp-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 2px solid var(--or);
+  display: block;
 }
-.ck-recap-line-qty {
+.wp-online-dot {
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  width: 11px;
+  height: 11px;
+  background: #4caf7d;
+  border-radius: 50%;
+  border: 2px solid var(--creme);
+  animation: pulse-green 2.2s ease-in-out infinite;
+}
+@keyframes pulse-green {
+  0%,100% { box-shadow: 0 0 0 0 rgba(76,175,125,0.45); }
+  55%      { box-shadow: 0 0 0 6px rgba(76,175,125,0); }
+}
+
+.wp-text-block { flex: 1; min-width: 0; }
+.wp-eyebrow {
   font-family: var(--sans);
-  font-size: 11px;
-  font-weight: 300;
-  color: var(--muted);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--or);
+  margin-bottom: 4px;
 }
-.ck-recap-line-price {
+.wp-greeting {
   font-family: var(--serif);
-  font-size: 16px;
+  font-size: 19px;
+  font-weight: 400;
   color: var(--brun);
-  white-space: nowrap;
+  line-height: 1.12;
+  margin-bottom: 6px;
 }
-.ck-recap-divider {
-  height: 0.5px;
-  background: rgba(41,21,11,0.12);
-  margin: 20px 0;
-}
-.ck-recap-row {
-  display: flex;
-  justify-content: space-between;
+.wp-greeting em { font-style: italic; }
+.wp-msg {
   font-family: var(--sans);
   font-size: 13px;
   font-weight: 300;
+  line-height: 1.62;
   color: var(--muted);
-  padding: 6px 0;
-}
-.ck-recap-total {
-  font-family: var(--serif);
-  font-size: 22px;
-  font-weight: 400;
-  color: var(--brun);
-  border-top: 0.5px solid rgba(41,21,11,0.15);
-  margin-top: 8px;
-  padding-top: 16px;
-}
-.ck-recap-logo {
-  font-family: var(--serif);
-  font-size: 20px;
-  font-weight: 400;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(41,21,11,0.15);
-  margin-top: 36px;
-  margin-bottom: 6px;
-}
-.ck-recap-tagline {
-  font-family: var(--sans);
-  font-size: 11px;
-  font-weight: 300;
-  font-style: italic;
-  color: rgba(41,21,11,0.3);
-  letter-spacing: 0.06em;
 }
 
+/* Séparateur */
+.wp-divider {
+  width: 100%;
+  height: 0.5px;
+  background: rgba(41,21,11,0.1);
+  margin: 0 0 16px 0;
+}
+
+/* Bloc code promo */
+.wp-promo-block {
+  width: 100%;
+  background: var(--brun);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+}
+.wp-promo-block::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--or) 0, var(--or) 1px,
+    transparent 0, transparent 18px
+  );
+}
+.wp-promo-left { position: relative; z-index: 1; }
+.wp-promo-label {
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(212,175,55,0.6);
+  margin-bottom: 3px;
+}
+.wp-promo-code {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--or);
+}
+.wp-promo-discount {
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 400;
+  color: var(--creme);
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+}
+.wp-promo-discount span {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+}
+
+/* Copy btn */
+.wp-copy-btn {
+  width: 100%;
+  background: none;
+  border: 0.5px solid rgba(41,21,11,0.16);
+  font-family: var(--sans);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 9px 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.22s;
+  margin-bottom: 10px;
+}
+.wp-copy-btn:hover { background: var(--or); border-color: var(--or); color: var(--brun); }
+.wp-copy-icon { font-size: 13px; transition: transform 0.2s; }
+.wp-copy-btn:hover .wp-copy-icon { transform: scale(1.15); }
+
+/* CTA principal */
+.wp-cta-btn {
+  width: 100%;
+  background: var(--brun);
+  color: var(--creme);
+  border: none;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  padding: 14px 18px;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+  margin-bottom: 10px;
+}
+.wp-cta-btn:hover { background: var(--or); color: var(--brun); }
+
+/* Bouton fermer */
+.wp-close {
+  position: absolute;
+  top: 11px;
+  right: 13px;
+  background: none;
+  border: none;
+  font-size: 15px;
+  font-weight: 300;
+  color: rgba(41,21,11,0.28);
+  cursor: pointer;
+  line-height: 1;
+  padding: 4px 6px;
+  transition: color 0.18s, transform 0.22s;
+  z-index: 10;
+}
+.wp-close:hover { color: var(--brun); transform: rotate(90deg); }
+
+/* Lien discret */
+.wp-dismiss {
+  display: block;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: rgba(122,102,80,0.45);
+  cursor: pointer;
+  background: none;
+  border: none;
+  width: 100%;
+  padding-top: 2px;
+  transition: color 0.2s;
+}
+.wp-dismiss:hover { color: var(--muted); }
+
+/* Toast décalé quand popup visible */
+#welcome-popup.visible ~ #toast,
+body.popup-open #toast {
+  bottom: 120px;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  #welcome-popup {
+    bottom: 0; right: 0; left: 0;
+    width: 100%;
+    transform: translateY(100%);
+  }
+  #welcome-popup.hiding { transform: translateY(100%); }
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
 @media (max-width: 900px) {
   .hero, .histoire-hero, .nansou-strip, .home-nl,
   .produit-wrap, .panier-wrap, .checkout-wrap { grid-template-columns: 1fr; }
@@ -1978,6 +2066,7 @@ main { padding-top: 68px; }
   .hl-item, .val-item { border-right: none; border-bottom: 0.5px solid rgba(41,21,11,0.1); }
   .site-footer { padding: 40px 24px 28px; }
   .home-nl { padding: 48px 24px; }
+  #welcome-popup { bottom: 0; right: 0; left: 0; width: 100%; }
 }
 </style>
 </head>
@@ -2008,29 +2097,20 @@ main { padding-top: 68px; }
       <span class="cart-badge" id="cart-badge">0</span>
     </button>
     <button class="nav-hamburger" id="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
-      <span></span>
-      <span></span>
-      <span></span>
+      <span></span><span></span><span></span>
     </button>
   </div>
 </nav>
 
 <main>
 
-  <!-- ═══════════════════════════════════════
-       PAGE : ACCUEIL
-  ═══════════════════════════════════════ -->
+  <!-- ═══ PAGE : ACCUEIL ═══ -->
   <div id="page-accueil" class="page active">
-
     <section class="hero">
       <div class="hero-left">
         <p class="eyebrow hero-eyebrow fade-up">Printemps / Été 2025</p>
-        <h1 class="hero-h1 fade-up d1">
-          L'<em>ardeur</em><br>comme<br>signature.
-        </h1>
-        <p class="hero-p fade-up d2">
-          De Bamako à Paris, chaque pièce Kunnaja porte l'histoire d'une force tranquille, d'un renouveau tissé dans le quotidien.
-        </p>
+        <h1 class="hero-h1 fade-up d1">L'<em>ardeur</em><br>comme<br>signature.</h1>
+        <p class="hero-p fade-up d2">De Bamako à Paris, chaque pièce Kunnaja porte l'histoire d'une force tranquille, d'un renouveau tissé dans le quotidien.</p>
         <div class="hero-btns fade-up d3">
           <button class="btn-solid" onclick="goTo('collection')">Découvrir la collection</button>
           <button class="btn-text" onclick="goTo('histoire')">Notre histoire <span class="arrow">→</span></button>
@@ -2119,11 +2199,8 @@ main { padding-top: 68px; }
     </footer>
   </div>
 
-  <!-- ═══════════════════════════════════════
-       PAGE : COLLECTION
-  ═══════════════════════════════════════ -->
+  <!-- ═══ PAGE : COLLECTION ═══ -->
   <div id="page-collection" class="page">
-
     <div class="collection-header">
       <h1 class="page-title">La <em>collection</em></h1>
       <div class="filters">
@@ -2133,9 +2210,7 @@ main { padding-top: 68px; }
         <button class="ftab" onclick="filterProd('vestes', this)">Vestes</button>
       </div>
     </div>
-
     <div class="products-grid" id="pgrid">
-
       <div class="prod-card fade-up" data-cat="vestes" onclick="openProd(0)">
         <div class="prod-img" style="background:#e8ecef;">
           <img src="images/E-shop Model _ Back View.png" alt="Veste Étoile" style="width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0;">
@@ -2153,7 +2228,6 @@ main { padding-top: 68px; }
           </div>
         </div>
       </div>
-
       <div class="prod-card fade-up d1" data-cat="hauts" onclick="openProd(1)">
         <div class="prod-img" style="background:#c5d5e0;">
           <span class="new-tag">Nouveau</span>
@@ -2172,7 +2246,6 @@ main { padding-top: 68px; }
           </div>
         </div>
       </div>
-
       <div class="prod-card fade-up d2" data-cat="hauts" onclick="openProd(2)">
         <div class="prod-img" style="background:#f5f0e8;">
           <img src="images/Kunnaja Shirt _ 9_16 Lifestyle.png" alt="Chemise Tressée" style="width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0;">
@@ -2190,7 +2263,6 @@ main { padding-top: 68px; }
           </div>
         </div>
       </div>
-
       <div class="prod-card fade-up d3" data-cat="bas" onclick="openProd(3)">
         <div class="prod-img" style="background:#c8cfc0;">
           <img src="images/Side Profile Studio.png" alt="Cargo KJ" style="width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0;">
@@ -2208,7 +2280,6 @@ main { padding-top: 68px; }
           </div>
         </div>
       </div>
-
       <div class="prod-card fade-up d4" data-cat="bas" onclick="openProd(4)">
         <div class="prod-img" style="background:#d8d8d8;">
           <span class="new-tag">Nouveau</span>
@@ -2227,24 +2298,16 @@ main { padding-top: 68px; }
           </div>
         </div>
       </div>
-
     </div>
-
-    <footer class="site-footer" style="margin-top: 2px">
+    <footer class="site-footer" style="margin-top:2px">
       <div class="footer-bottom">
         <p class="footer-copy">© 2025 Kunnaja. Tous droits réservés.</p>
-        <div class="footer-legal">
-          <a href="#">Mentions légales</a>
-          <a href="#">CGV</a>
-          <a href="#">Confidentialité</a>
-        </div>
+        <div class="footer-legal"><a href="#">Mentions légales</a><a href="#">CGV</a><a href="#">Confidentialité</a></div>
       </div>
     </footer>
   </div>
 
-  <!-- ═══════════════════════════════════════
-       PAGE : FICHE PRODUIT
-  ═══════════════════════════════════════ -->
+  <!-- ═══ PAGE : FICHE PRODUIT ═══ -->
   <div id="page-produit" class="page">
     <div class="produit-wrap">
       <div class="produit-galerie">
@@ -2266,11 +2329,7 @@ main { padding-top: 68px; }
         <h1 class="prod-full-name" id="prod-full-name">—</h1>
         <div class="prod-full-price" id="prod-full-price">—</div>
         <p class="prod-full-desc" id="prod-full-desc">—</p>
-
-        <div class="option-lbl">
-          Taille
-          <span class="guide-link">Guide des tailles</span>
-        </div>
+        <div class="option-lbl">Taille <span class="guide-link">Guide des tailles</span></div>
         <div class="size-grid">
           <button class="size-btn" onclick="selSize(this)">XS</button>
           <button class="size-btn sel" onclick="selSize(this)">S</button>
@@ -2279,28 +2338,17 @@ main { padding-top: 68px; }
           <button class="size-btn" onclick="selSize(this)">XL</button>
           <button class="size-btn out" title="Rupture de stock">XXL</button>
         </div>
-
         <div class="option-lbl">Couleur — <span id="color-name" style="font-weight:300;letter-spacing:0.05em;font-size:11px;text-transform:none">Brun nuit</span></div>
         <div class="color-row" id="prod-colors"></div>
-
         <button class="add-to-cart-btn" id="prod-atc-btn">Ajouter au panier</button>
         <button class="wishlist-btn">♡ Ajouter à ma liste de souhaits</button>
-
         <div class="prod-details" id="prod-details">
           <div class="detail-acc open">
-            <div class="detail-acc-header" onclick="toggleAcc(this)">
-              Composition & entretien
-              <span class="detail-acc-icon">+</span>
-            </div>
-            <div class="detail-acc-body" id="acc-compo">
-              <!-- filled dynamically -->
-            </div>
+            <div class="detail-acc-header" onclick="toggleAcc(this)">Composition & entretien <span class="detail-acc-icon">+</span></div>
+            <div class="detail-acc-body" id="acc-compo"></div>
           </div>
           <div class="detail-acc">
-            <div class="detail-acc-header" onclick="toggleAcc(this)">
-              Livraison & retours
-              <span class="detail-acc-icon">+</span>
-            </div>
+            <div class="detail-acc-header" onclick="toggleAcc(this)">Livraison & retours <span class="detail-acc-icon">+</span></div>
             <div class="detail-acc-body">
               <div class="detail-row"><span class="detail-k">Livraison standard</span><span class="detail-v">3–5 jours ouvrés</span></div>
               <div class="detail-row"><span class="detail-k">Livraison express</span><span class="detail-v">24–48h</span></div>
@@ -2313,9 +2361,7 @@ main { padding-top: 68px; }
     </div>
   </div>
 
-  <!-- ═══════════════════════════════════════
-       PAGE : LOOKBOOK
-  ═══════════════════════════════════════ -->
+  <!-- ═══ PAGE : LOOKBOOK ═══ -->
   <div id="page-lookbook" class="page">
     <div class="lookbook-header">
       <h1 class="lookbook-h fade-up">Lookbook<br><em>Printemps/Été</em></h1>
@@ -2326,69 +2372,43 @@ main { padding-top: 68px; }
         <div class="lb-img" style="min-height:543px;padding:0;overflow:hidden;background:#c5cdd5;">
           <img src="images/E-shop Model _ Back View.png" alt="Veste Étoile" style="width:100%;height:100%;object-fit:cover;display:block;min-height:543px;">
         </div>
-        <div class="lb-overlay">
-          <div class="lb-pname">Veste Étoile</div>
-          <div class="lb-pprice">149 €</div>
-          <button class="lb-see-btn" onclick="event.stopPropagation();openProd(0)">Voir le produit</button>
-        </div>
+        <div class="lb-overlay"><div class="lb-pname">Veste Étoile</div><div class="lb-pprice">149 €</div><button class="lb-see-btn" onclick="event.stopPropagation();openProd(0)">Voir le produit</button></div>
       </div>
       <div class="lb-item fade-up d1" onclick="openProd(2)">
         <div class="lb-img" style="min-height:270px;padding:0;overflow:hidden;background:#f0ede5;">
           <img src="images/Kunnaja Shirt _ 9_16 Lifestyle.png" alt="Chemise Tressée" style="width:100%;height:100%;object-fit:cover;display:block;min-height:270px;">
         </div>
-        <div class="lb-overlay">
-          <div class="lb-pname">Chemise Tressée</div>
-          <div class="lb-pprice">109 €</div>
-          <button class="lb-see-btn" onclick="event.stopPropagation();openProd(2)">Voir le produit</button>
-        </div>
+        <div class="lb-overlay"><div class="lb-pname">Chemise Tressée</div><div class="lb-pprice">109 €</div><button class="lb-see-btn" onclick="event.stopPropagation();openProd(2)">Voir le produit</button></div>
       </div>
       <div class="lb-item fade-up d2" onclick="openProd(1)">
         <div class="lb-img" style="min-height:270px;padding:0;overflow:hidden;background:#c5d5e0;">
           <img src="images/Outdoor Lookbook.png" alt="T-Shirt Entrelacé" style="width:100%;height:100%;object-fit:cover;display:block;min-height:270px;">
         </div>
-        <div class="lb-overlay">
-          <div class="lb-pname">T-Shirt Entrelacé</div>
-          <div class="lb-pprice">89 €</div>
-          <button class="lb-see-btn" onclick="event.stopPropagation();openProd(1)">Voir le produit</button>
-        </div>
+        <div class="lb-overlay"><div class="lb-pname">T-Shirt Entrelacé</div><div class="lb-pprice">89 €</div><button class="lb-see-btn" onclick="event.stopPropagation();openProd(1)">Voir le produit</button></div>
       </div>
       <div class="lb-item fade-up d3" onclick="openProd(3)">
         <div class="lb-img" style="min-height:270px;padding:0;overflow:hidden;background:#c8cfc0;">
           <img src="images/Side Profile Studio.png" alt="Cargo KJ" style="width:100%;height:100%;object-fit:cover;display:block;min-height:270px;">
         </div>
-        <div class="lb-overlay">
-          <div class="lb-pname">Cargo KJ</div>
-          <div class="lb-pprice">129 €</div>
-          <button class="lb-see-btn" onclick="event.stopPropagation();openProd(3)">Voir le produit</button>
-        </div>
+        <div class="lb-overlay"><div class="lb-pname">Cargo KJ</div><div class="lb-pprice">129 €</div><button class="lb-see-btn" onclick="event.stopPropagation();openProd(3)">Voir le produit</button></div>
       </div>
       <div class="lb-item fade-up d4" onclick="openProd(4)">
         <div class="lb-img" style="min-height:270px;padding:0;overflow:hidden;background:#d8d8d8;">
           <img src="images/Male Model Shorts 2.png" alt="Short Entrelacé" style="width:100%;height:100%;object-fit:cover;display:block;min-height:270px;">
         </div>
-        <div class="lb-overlay">
-          <div class="lb-pname">Short Entrelacé</div>
-          <div class="lb-pprice">89 €</div>
-          <button class="lb-see-btn" onclick="event.stopPropagation();openProd(4)">Voir le produit</button>
-        </div>
+        <div class="lb-overlay"><div class="lb-pname">Short Entrelacé</div><div class="lb-pprice">89 €</div><button class="lb-see-btn" onclick="event.stopPropagation();openProd(4)">Voir le produit</button></div>
       </div>
     </div>
     <footer class="site-footer" style="margin-top:3px">
       <div class="footer-bottom">
         <p class="footer-copy">© 2025 Kunnaja. Tous droits réservés.</p>
-        <div class="footer-legal">
-          <a href="#">Mentions légales</a>
-          <a href="#">CGV</a>
-        </div>
+        <div class="footer-legal"><a href="#">Mentions légales</a><a href="#">CGV</a></div>
       </div>
     </footer>
   </div>
 
-  <!-- ═══════════════════════════════════════
-       PAGE : NOTRE HISTOIRE
-  ═══════════════════════════════════════ -->
+  <!-- ═══ PAGE : NOTRE HISTOIRE ═══ -->
   <div id="page-histoire" class="page">
-
     <div class="histoire-hero">
       <div class="histoire-left">
         <div class="histoire-pattern"></div>
@@ -2402,25 +2422,11 @@ main { padding-top: 68px; }
         <p class="histoire-p">Kunnaja, c'est cette promesse habillée. Des pièces pour ceux qui avancent — sobres, élégantes, intemporelles.</p>
       </div>
     </div>
-
     <div class="values-strip">
-      <div class="val-item">
-        <div class="val-num">01</div>
-        <div class="val-title">L'Ardeur</div>
-        <p class="val-text">L'ADN de la marque. Cette énergie qui fait avancer même quand le chemin est dur. Chaque pièce Kunnaja en est imprégnée.</p>
-      </div>
-      <div class="val-item">
-        <div class="val-num">02</div>
-        <div class="val-title">L'Authenticité</div>
-        <p class="val-text">Entre Bamako et Paris, Kunnaja assume ses racines. Des créations qui affirment une identité singulière et fière, sans imitation.</p>
-      </div>
-      <div class="val-item">
-        <div class="val-num">03</div>
-        <div class="val-title">La Sobriété</div>
-        <p class="val-text">Pas d'excès. Des lignes claires, des matières choisies, des silhouettes intemporelles qui traversent les saisons sans vieillir.</p>
-      </div>
+      <div class="val-item"><div class="val-num">01</div><div class="val-title">L'Ardeur</div><p class="val-text">L'ADN de la marque. Cette énergie qui fait avancer même quand le chemin est dur. Chaque pièce Kunnaja en est imprégnée.</p></div>
+      <div class="val-item"><div class="val-num">02</div><div class="val-title">L'Authenticité</div><p class="val-text">Entre Bamako et Paris, Kunnaja assume ses racines. Des créations qui affirment une identité singulière et fière, sans imitation.</p></div>
+      <div class="val-item"><div class="val-num">03</div><div class="val-title">La Sobriété</div><p class="val-text">Pas d'excès. Des lignes claires, des matières choisies, des silhouettes intemporelles qui traversent les saisons sans vieillir.</p></div>
     </div>
-
     <div class="nansou-strip">
       <div class="nansou-left">
         <p class="eyebrow" style="margin-bottom:18px">La fondatrice</p>
@@ -2428,26 +2434,17 @@ main { padding-top: 68px; }
         <p class="histoire-p" style="max-width:420px">Animatrice, mère, bâtisseuse — Nansou a construit une maison pour sa famille au Mali tout en offrant un avenir à son fils à Paris. Kunnaja est la suite logique de cette vie de construction et d'ardeur.</p>
         <button class="btn-solid" style="margin-top:32px" onclick="goTo('collection')">Découvrir la collection</button>
       </div>
-      <div class="nansou-right">
-        <span class="nansou-img-lbl">Portrait Nansou</span>
-      </div>
+      <div class="nansou-right"><span class="nansou-img-lbl">Portrait Nansou</span></div>
     </div>
-
     <footer class="site-footer">
       <div class="footer-bottom">
         <p class="footer-copy">© 2025 Kunnaja. Tous droits réservés.</p>
-        <div class="footer-legal">
-          <a href="#">Mentions légales</a>
-          <a href="#">CGV</a>
-          <a href="#">Confidentialité</a>
-        </div>
+        <div class="footer-legal"><a href="#">Mentions légales</a><a href="#">CGV</a><a href="#">Confidentialité</a></div>
       </div>
     </footer>
   </div>
 
-  <!-- ═══════════════════════════════════════
-       PAGE : PANIER
-  ═══════════════════════════════════════ -->
+  <!-- ═══ PAGE : PANIER ═══ -->
   <div id="page-panier" class="page">
     <div class="panier-wrap">
       <div class="panier-left">
@@ -2477,210 +2474,97 @@ main { padding-top: 68px; }
     </div>
   </div>
 
-  <!-- ═══════════════════════════════════════
-       PAGE : CHECKOUT
-  ═══════════════════════════════════════ -->
+  <!-- ═══ PAGE : CHECKOUT ═══ -->
   <div id="page-checkout" class="page">
-
     <div class="checkout-wrap">
-
-      <!-- LEFT : FORMULAIRE -->
       <div class="checkout-left">
-
-        <!-- Étapes -->
         <div class="checkout-steps">
-          <div class="ck-step active" id="step-coordonnees">
-            <span class="ck-step-num">1</span>
-            <span class="ck-step-lbl">Coordonnées</span>
-          </div>
+          <div class="ck-step active" id="step-coordonnees"><span class="ck-step-num">1</span><span class="ck-step-lbl">Coordonnées</span></div>
           <div class="ck-step-sep"></div>
-          <div class="ck-step" id="step-livraison-nav">
-            <span class="ck-step-num">2</span>
-            <span class="ck-step-lbl">Livraison</span>
-          </div>
+          <div class="ck-step" id="step-livraison-nav"><span class="ck-step-num">2</span><span class="ck-step-lbl">Livraison</span></div>
           <div class="ck-step-sep"></div>
-          <div class="ck-step" id="step-paiement-nav">
-            <span class="ck-step-num">3</span>
-            <span class="ck-step-lbl">Paiement</span>
-          </div>
+          <div class="ck-step" id="step-paiement-nav"><span class="ck-step-num">3</span><span class="ck-step-lbl">Paiement</span></div>
         </div>
-
-        <!-- SECTION 1 : COORDONNÉES -->
         <div class="ck-section" id="ck-sec-1">
           <h2 class="ck-section-title">Coordonnées</h2>
-
           <div class="ck-field-row">
-            <div class="ck-field">
-              <label class="ck-label">Prénom</label>
-              <input class="ck-input" type="text" placeholder="Nansou">
-            </div>
-            <div class="ck-field">
-              <label class="ck-label">Nom</label>
-              <input class="ck-input" type="text" placeholder="Konaté">
-            </div>
+            <div class="ck-field"><label class="ck-label">Prénom</label><input class="ck-input" type="text" placeholder="Nansou"></div>
+            <div class="ck-field"><label class="ck-label">Nom</label><input class="ck-input" type="text" placeholder="Konaté"></div>
           </div>
-          <div class="ck-field">
-            <label class="ck-label">Adresse e-mail</label>
-            <input class="ck-input" type="email" placeholder="nansou@kunnaja.com">
-          </div>
-          <div class="ck-field">
-            <label class="ck-label">Téléphone</label>
-            <input class="ck-input" type="tel" placeholder="+33 6 XX XX XX XX">
-          </div>
-
+          <div class="ck-field"><label class="ck-label">Adresse e-mail</label><input class="ck-input" type="email" placeholder="nansou@kunnaja.com"></div>
+          <div class="ck-field"><label class="ck-label">Téléphone</label><input class="ck-input" type="tel" placeholder="+33 6 XX XX XX XX"></div>
           <div class="ck-divider"></div>
-
           <h2 class="ck-section-title">Adresse de livraison</h2>
-          <div class="ck-field">
-            <label class="ck-label">Adresse</label>
-            <input class="ck-input" type="text" placeholder="12 rue de la Roquette">
-          </div>
-          <div class="ck-field">
-            <label class="ck-label">Complément d'adresse <span style="font-weight:300;opacity:0.5">(optionnel)</span></label>
-            <input class="ck-input" type="text" placeholder="Appartement, bâtiment…">
-          </div>
+          <div class="ck-field"><label class="ck-label">Adresse</label><input class="ck-input" type="text" placeholder="12 rue de la Roquette"></div>
+          <div class="ck-field"><label class="ck-label">Complément <span style="font-weight:300;opacity:0.5">(optionnel)</span></label><input class="ck-input" type="text" placeholder="Appartement, bâtiment…"></div>
           <div class="ck-field-row">
-            <div class="ck-field">
-              <label class="ck-label">Code postal</label>
-              <input class="ck-input" type="text" placeholder="75011">
-            </div>
-            <div class="ck-field" style="flex:2">
-              <label class="ck-label">Ville</label>
-              <input class="ck-input" type="text" placeholder="Paris">
-            </div>
+            <div class="ck-field"><label class="ck-label">Code postal</label><input class="ck-input" type="text" placeholder="75011"></div>
+            <div class="ck-field" style="flex:2"><label class="ck-label">Ville</label><input class="ck-input" type="text" placeholder="Paris"></div>
           </div>
-          <div class="ck-field">
-            <label class="ck-label">Pays</label>
+          <div class="ck-field"><label class="ck-label">Pays</label>
             <select class="ck-input ck-select">
-              <option>France</option>
-              <option>Belgique</option>
-              <option>Suisse</option>
-              <option>Canada</option>
-              <option>Mali</option>
-              <option>Sénégal</option>
-              <option>Côte d'Ivoire</option>
+              <option>France</option><option>Belgique</option><option>Suisse</option><option>Canada</option><option>Mali</option><option>Sénégal</option><option>Côte d'Ivoire</option>
             </select>
           </div>
-
           <button class="ck-next-btn" onclick="ckGoStep(2)">Continuer vers la livraison →</button>
           <button class="ck-back-link" onclick="goTo('panier')">← Retour au panier</button>
         </div>
-
-        <!-- SECTION 2 : LIVRAISON -->
         <div class="ck-section" id="ck-sec-2" style="display:none">
           <h2 class="ck-section-title">Mode de livraison</h2>
-
           <div class="ck-shipping-options">
             <label class="ck-ship-opt selected" id="ship-standard">
-              <div class="ck-ship-radio">
-                <div class="ck-ship-radio-inner"></div>
-              </div>
-              <div class="ck-ship-info">
-                <div class="ck-ship-name">Livraison standard</div>
-                <div class="ck-ship-delay">3 à 5 jours ouvrés — Colissimo</div>
-              </div>
+              <div class="ck-ship-radio"><div class="ck-ship-radio-inner"></div></div>
+              <div class="ck-ship-info"><div class="ck-ship-name">Livraison standard</div><div class="ck-ship-delay">3 à 5 jours ouvrés — Colissimo</div></div>
               <div class="ck-ship-price" id="ship-std-price">Offerte</div>
               <input type="radio" name="shipping" value="standard" checked style="display:none" onchange="updateShipping()">
             </label>
-
             <label class="ck-ship-opt" id="ship-express">
-              <div class="ck-ship-radio">
-                <div class="ck-ship-radio-inner"></div>
-              </div>
-              <div class="ck-ship-info">
-                <div class="ck-ship-name">Livraison express</div>
-                <div class="ck-ship-delay">24 à 48h — Chronopost</div>
-              </div>
+              <div class="ck-ship-radio"><div class="ck-ship-radio-inner"></div></div>
+              <div class="ck-ship-info"><div class="ck-ship-name">Livraison express</div><div class="ck-ship-delay">24 à 48h — Chronopost</div></div>
               <div class="ck-ship-price">+9 €</div>
               <input type="radio" name="shipping" value="express" style="display:none" onchange="updateShipping()">
             </label>
-
             <label class="ck-ship-opt" id="ship-relay">
-              <div class="ck-ship-radio">
-                <div class="ck-ship-radio-inner"></div>
-              </div>
-              <div class="ck-ship-info">
-                <div class="ck-ship-name">Point relais</div>
-                <div class="ck-ship-delay">4 à 6 jours ouvrés — Mondial Relay</div>
-              </div>
+              <div class="ck-ship-radio"><div class="ck-ship-radio-inner"></div></div>
+              <div class="ck-ship-info"><div class="ck-ship-name">Point relais</div><div class="ck-ship-delay">4 à 6 jours ouvrés — Mondial Relay</div></div>
               <div class="ck-ship-price">+3 €</div>
               <input type="radio" name="shipping" value="relay" style="display:none" onchange="updateShipping()">
             </label>
           </div>
-
           <button class="ck-next-btn" onclick="ckGoStep(3)">Continuer vers le paiement →</button>
           <button class="ck-back-link" onclick="ckGoStep(1)">← Retour aux coordonnées</button>
         </div>
-
-        <!-- SECTION 3 : PAIEMENT -->
         <div class="ck-section" id="ck-sec-3" style="display:none">
           <h2 class="ck-section-title">Paiement sécurisé</h2>
-
-          <div class="ck-secure-badge">
-            <span class="ck-secure-icon">🔒</span>
-            <span>Paiement 100% sécurisé — SSL</span>
-          </div>
-
+          <div class="ck-secure-badge"><span class="ck-secure-icon">🔒</span><span>Paiement 100% sécurisé — SSL</span></div>
           <div class="ck-pay-methods">
             <button class="ck-pay-tab on" onclick="selPayMethod(this, 'card')">Carte bancaire</button>
             <button class="ck-pay-tab" onclick="selPayMethod(this, 'paypal')">PayPal</button>
           </div>
-
-          <!-- Carte -->
           <div id="pay-card">
-            <div class="ck-field">
-              <label class="ck-label">Numéro de carte</label>
+            <div class="ck-field"><label class="ck-label">Numéro de carte</label>
               <div class="ck-card-input-wrap">
                 <input class="ck-input" type="text" placeholder="1234  5678  9012  3456" maxlength="19" oninput="formatCard(this)">
-                <div class="ck-card-icons">
-                  <span class="ck-card-icon">VISA</span>
-                  <span class="ck-card-icon">MC</span>
-                </div>
+                <div class="ck-card-icons"><span class="ck-card-icon">VISA</span><span class="ck-card-icon">MC</span></div>
               </div>
             </div>
-            <div class="ck-field">
-              <label class="ck-label">Nom sur la carte</label>
-              <input class="ck-input" type="text" placeholder="NANSOU KONATE">
-            </div>
+            <div class="ck-field"><label class="ck-label">Nom sur la carte</label><input class="ck-input" type="text" placeholder="NANSOU KONATE"></div>
             <div class="ck-field-row">
-              <div class="ck-field">
-                <label class="ck-label">Date d'expiration</label>
-                <input class="ck-input" type="text" placeholder="MM / AA" maxlength="7" oninput="formatExpiry(this)">
-              </div>
-              <div class="ck-field">
-                <label class="ck-label">CVV</label>
-                <input class="ck-input" type="text" placeholder="•••" maxlength="3">
-              </div>
+              <div class="ck-field"><label class="ck-label">Date d'expiration</label><input class="ck-input" type="text" placeholder="MM / AA" maxlength="7" oninput="formatExpiry(this)"></div>
+              <div class="ck-field"><label class="ck-label">CVV</label><input class="ck-input" type="text" placeholder="•••" maxlength="3"></div>
             </div>
           </div>
-
-          <!-- PayPal -->
           <div id="pay-paypal" style="display:none">
-            <div class="ck-paypal-block">
-              <div class="ck-paypal-logo">PayPal</div>
-              <p class="ck-paypal-p">Vous serez redirigé vers PayPal pour finaliser votre paiement de manière sécurisée.</p>
-            </div>
+            <div class="ck-paypal-block"><div class="ck-paypal-logo">PayPal</div><p class="ck-paypal-p">Vous serez redirigé vers PayPal pour finaliser votre paiement de manière sécurisée.</p></div>
           </div>
-
-          <button class="ck-confirm-btn" onclick="confirmOrder()">
-            Confirmer ma commande — <span id="ck-total-display">—</span>
-          </button>
+          <button class="ck-confirm-btn" onclick="confirmOrder()">Confirmer ma commande — <span id="ck-total-display">—</span></button>
           <button class="ck-back-link" onclick="ckGoStep(2)">← Retour à la livraison</button>
-
           <div class="ck-reassurance">
-            <div class="ck-reassur-item">
-              <span>↩</span> Retours sous 30 jours
-            </div>
-            <div class="ck-reassur-item">
-              <span>✦</span> Livraison offerte dès 80 €
-            </div>
-            <div class="ck-reassur-item">
-              <span>◎</span> Service client disponible
-            </div>
+            <div class="ck-reassur-item"><span>↩</span> Retours sous 30 jours</div>
+            <div class="ck-reassur-item"><span>✦</span> Livraison offerte dès 80 €</div>
+            <div class="ck-reassur-item"><span>◎</span> Service client disponible</div>
           </div>
         </div>
-
-        <!-- CONFIRMATION -->
         <div class="ck-section" id="ck-sec-confirm" style="display:none">
           <div class="ck-confirm-screen">
             <div class="ck-confirm-icon">✦</div>
@@ -2691,15 +2575,10 @@ main { padding-top: 68px; }
             <button class="btn-solid" style="margin-top:36px" onclick="goTo('accueil')">Retour à l'accueil</button>
           </div>
         </div>
-
       </div>
-
-      <!-- RIGHT : RÉCAP COMMANDE -->
       <div class="checkout-right">
         <div class="ck-recap-title">Votre commande</div>
-        <div id="ck-recap-lines">
-          <!-- filled dynamically -->
-        </div>
+        <div id="ck-recap-lines"></div>
         <div class="ck-recap-divider"></div>
         <div class="ck-recap-row"><span>Sous-total</span><span id="ck-subtotal">—</span></div>
         <div class="ck-recap-row"><span>Livraison</span><span id="ck-livraison">—</span></div>
@@ -2707,7 +2586,6 @@ main { padding-top: 68px; }
         <div class="ck-recap-logo">Kunnaja</div>
         <p class="ck-recap-tagline">L'ardeur comme signature.</p>
       </div>
-
     </div>
   </div>
 
@@ -2715,6 +2593,56 @@ main { padding-top: 68px; }
 
 <!-- TOAST -->
 <div id="toast"></div>
+
+<!-- ═══════════════════════════════════════
+     POPUP BIENVENUE — SLIDE-IN BAS DROITE
+═══════════════════════════════════════ -->
+<div id="welcome-popup" role="dialog" aria-label="Message de bienvenue Kunnaja" aria-modal="true">
+  <div class="wp-gold-strip"></div>
+  <button class="wp-close" onclick="closeWelcomePopup()" aria-label="Fermer la popup">✕</button>
+  <div class="wp-body">
+
+    <!-- Avatar + texte d'accueil -->
+    <div class="wp-top">
+      <div class="wp-avatar-wrap">
+        <img class="wp-avatar" src="images/avatar.png" alt="Nansou — Fondatrice Kunnaja">
+        <div class="wp-online-dot" title="En ligne"></div>
+      </div>
+      <div class="wp-text-block">
+        <p class="wp-eyebrow">Kunnaja · S/É 2025</p>
+        <h3 class="wp-greeting">Bienvenue,<br><em>ami(e) de l'ardeur.</em></h3>
+        <p class="wp-msg">La collection est disponible. Un cadeau pour votre première commande :</p>
+      </div>
+    </div>
+
+    <!-- Séparateur -->
+    <div class="wp-divider"></div>
+
+    <!-- Code promo -->
+    <div class="wp-promo-block">
+      <div class="wp-promo-left">
+        <div class="wp-promo-label">Code de lancement</div>
+        <div class="wp-promo-code" id="wp-code-text">ARDEUR10</div>
+      </div>
+      <div class="wp-promo-discount">−10<span>%</span></div>
+    </div>
+
+    <!-- Copier -->
+    <button class="wp-copy-btn" onclick="copyPromoCode()">
+      <span class="wp-copy-icon" id="wp-copy-icon">⧉</span>
+      <span id="wp-copy-label">Copier le code</span>
+    </button>
+
+    <!-- CTA -->
+    <button class="wp-cta-btn" onclick="closeWelcomePopup(); goTo('collection')">
+      Découvrir la collection →
+    </button>
+
+    <!-- Dismiss discret -->
+    <button class="wp-dismiss" onclick="closeWelcomePopup()">Continuer sans code</button>
+
+  </div>
+</div>
 
 <!-- ═══════════════════════════════════════
      JAVASCRIPT
@@ -2780,7 +2708,6 @@ function goTo(pageId) {
     activate(pageId);
   }
   window.scrollTo(0, 0);
-  // nav active state
   document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
   const nl = document.getElementById('nl-' + pageId);
   if (nl) nl.classList.add('active');
@@ -2793,10 +2720,7 @@ function activate(pageId) {
   requestAnimationFrame(() => requestAnimationFrame(() => {
     p.classList.add('visible');
     observeFadeUps(p);
-    if (pageId === 'checkout') {
-      ckGoStep(1);
-      renderCheckout();
-    }
+    if (pageId === 'checkout') { ckGoStep(1); renderCheckout(); }
   }));
 }
 
@@ -2828,17 +2752,12 @@ function filterProd(cat, btn) {
 function openProd(idx) {
   currentProdIdx = idx;
   const p = PRODUCTS[idx];
-
   document.getElementById('bread-name').textContent = p.name;
-
   const nameEl = document.getElementById('prod-full-name');
   const parts = p.name.split(' ');
   nameEl.innerHTML = '<em>' + parts[0] + '</em> ' + parts.slice(1).join(' ');
-
   document.getElementById('prod-full-price').textContent = p.price + ' €';
   document.getElementById('prod-full-desc').textContent = p.desc;
-
-  // Real images
   if (p.imgs && p.imgs.length) {
     document.getElementById('gal-img-main').src = p.imgs[0];
     for (let i = 0; i < 3; i++) {
@@ -2847,30 +2766,17 @@ function openProd(idx) {
     }
   }
   document.querySelectorAll('.gal-thumb').forEach((t, i) => t.classList.toggle('sel', i === 0));
-
-  // subtitle badge
-  const subEl = document.getElementById('prod-subtitle');
-  if (subEl) subEl.textContent = p.subtitle || '';
-
-  // colors
   const colRow = document.getElementById('prod-colors');
   colRow.innerHTML = p.colors.map((c, i) =>
-    `<div class="cswatch${i === 0 ? ' sel' : ''}"
-         style="background:${c.hex};${c.border ? 'border:1px solid rgba(41,21,11,0.35)' : ''}"
-         title="${c.label}"
-         onclick="selColor(this, '${c.label}')"></div>`
+    `<div class="cswatch${i === 0 ? ' sel' : ''}" style="background:${c.hex};${c.border ? 'border:1px solid rgba(41,21,11,0.35)' : ''}" title="${c.label}" onclick="selColor(this, '${c.label}')"></div>`
   ).join('');
   document.getElementById('color-name').textContent = p.colors[0].label;
-
-  // composition accordion
   const compo = document.getElementById('acc-compo');
   compo.innerHTML = Object.entries(p.details).map(([k, v]) =>
     `<div class="detail-row"><span class="detail-k">${k}</span><span class="detail-v">${v}</span></div>`
   ).join('');
-
   document.querySelectorAll('.size-btn').forEach((b, i) => { b.classList.toggle('sel', i === 1); });
   document.getElementById('prod-atc-btn').onclick = () => addToCart(idx);
-
   goTo('produit');
 }
 
@@ -2890,14 +2796,11 @@ function selThumb(el, imgIdx) {
   document.querySelectorAll('.gal-thumb').forEach(t => t.classList.remove('sel'));
   el.classList.add('sel');
   const p = PRODUCTS[currentProdIdx];
-  if (p.imgs && p.imgs[imgIdx]) {
-    document.getElementById('gal-img-main').src = p.imgs[imgIdx];
-  }
+  if (p.imgs && p.imgs[imgIdx]) document.getElementById('gal-img-main').src = p.imgs[imgIdx];
 }
 
 function toggleAcc(header) {
-  const acc = header.parentElement;
-  acc.classList.toggle('open');
+  header.parentElement.classList.toggle('open');
 }
 
 /* ── CART ── */
@@ -2921,22 +2824,15 @@ function updateQty(idx, delta) {
 function renderCart() {
   const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
   const count = cart.reduce((s, i) => s + i.qty, 0);
-
-  // badge
   const badge = document.getElementById('cart-badge');
   badge.textContent = count;
   badge.style.display = count > 0 ? 'inline-block' : 'none';
-
-  // summary
   document.getElementById('subtotal').textContent = total + ' €';
   document.getElementById('livraison-txt').textContent = total >= 80 ? 'Offerte' : '5 €';
   const finalTotal = total >= 80 ? total : total + 5;
   document.getElementById('total-price').textContent = (cart.length ? finalTotal : '—') + (cart.length ? ' €' : '');
-
-  // lines
   const linesEl = document.getElementById('cart-lines');
   const emptyEl = document.getElementById('cart-empty');
-
   if (cart.length === 0) {
     linesEl.innerHTML = '';
     emptyEl.style.display = 'block';
@@ -2947,11 +2843,7 @@ function renderCart() {
   emptyEl.style.display = 'none';
   linesEl.innerHTML = cart.map(item => `
     <div class="cart-line">
-      <div class="cart-line-img">
-        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-          <rect x="1" y="1" width="30" height="30" stroke="rgba(245,239,224,0.25)" stroke-width="0.5"/>
-        </svg>
-      </div>
+      <div class="cart-line-img"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="1" y="1" width="30" height="30" stroke="rgba(245,239,224,0.25)" stroke-width="0.5"/></svg></div>
       <div class="cart-line-body">
         <div class="cart-line-name">${item.name}</div>
         <div class="cart-line-variant">Taille : S &nbsp;·&nbsp; Brun nuit</div>
@@ -2978,13 +2870,6 @@ function showToast(msg) {
   t._timer = setTimeout(() => t.classList.remove('show'), 2800);
 }
 
-/* ── INIT ── */
-document.addEventListener('DOMContentLoaded', () => {
-  activate('accueil');
-  renderCart();
-  // initial fade-ups for accueil
-  setTimeout(() => observeFadeUps(document.getElementById('page-accueil')), 120);
-});
 /* ── MOBILE MENU ── */
 function toggleMobileMenu() {
   const overlay = document.getElementById('nav-mobile-overlay');
@@ -3003,46 +2888,36 @@ function mobileGoTo(page) {
   goTo(page);
 }
 
-
+/* ── CHECKOUT ── */
 let ckStep = 1;
 let shippingExtra = 0;
 
 function renderCheckout() {
-  // recap lines
   const lines = document.getElementById('ck-recap-lines');
   if (!lines) return;
   const cartTotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-  const count = cart.reduce((s, i) => s + i.qty, 0);
-
   if (cart.length === 0) {
     lines.innerHTML = '<p style="font-family:var(--sans);font-size:14px;font-weight:300;color:var(--muted);padding:12px 0">Votre panier est vide.</p>';
   } else {
     lines.innerHTML = cart.map(item => `
       <div class="ck-recap-line">
         <div class="ck-recap-line-img"></div>
-        <div class="ck-recap-line-body">
-          <div class="ck-recap-line-name">${item.name}</div>
-          <div class="ck-recap-line-qty">Qté : ${item.qty}</div>
-        </div>
+        <div class="ck-recap-line-body"><div class="ck-recap-line-name">${item.name}</div><div class="ck-recap-line-qty">Qté : ${item.qty}</div></div>
         <div class="ck-recap-line-price">${item.price * item.qty} €</div>
       </div>
     `).join('');
   }
-
   const livFree = cartTotal >= 80;
   const livPrice = livFree ? 0 : 5;
   const total = cartTotal + livPrice + shippingExtra;
-
   document.getElementById('ck-subtotal').textContent = cartTotal + ' €';
   document.getElementById('ck-livraison').textContent = (livFree && shippingExtra === 0) ? 'Offerte' : (livPrice + shippingExtra) + ' €';
   document.getElementById('ck-total').textContent = total + ' €';
-
   const dispEl = document.getElementById('ck-total-display');
   if (dispEl) dispEl.textContent = total + ' €';
 }
 
 function ckGoStep(n) {
-  // update step indicators
   [1,2,3].forEach(i => {
     const stepEl = document.getElementById('step-' + ['coordonnees','livraison-nav','paiement-nav'][i-1]);
     if (!stepEl) return;
@@ -3050,16 +2925,11 @@ function ckGoStep(n) {
     if (i === n) stepEl.classList.add('active');
     else if (i < n) stepEl.classList.add('done');
   });
-
-  // show/hide sections
   [1,2,3].forEach(i => {
     const sec = document.getElementById('ck-sec-' + i);
     if (sec) sec.style.display = (i === n) ? 'block' : 'none';
   });
-
   ckStep = n;
-  // scroll top of checkout-left
-  document.querySelector('.checkout-left').scrollTop = 0;
   window.scrollTo(0,0);
 }
 
@@ -3071,40 +2941,27 @@ function selPayMethod(btn, method) {
 }
 
 function updateShipping() {
-  const opts = document.querySelectorAll('.ck-ship-opt');
-  opts.forEach(opt => {
+  document.querySelectorAll('.ck-ship-opt').forEach(opt => {
     const radio = opt.querySelector('input[type=radio]');
     opt.classList.toggle('selected', radio && radio.checked);
   });
-  // price recalc
   const sel = document.querySelector('input[name="shipping"]:checked');
   shippingExtra = sel ? (sel.value === 'express' ? 9 : sel.value === 'relay' ? 3 : 0) : 0;
   renderCheckout();
 }
 
-// Shipping option click
 document.addEventListener('click', function(e) {
   const opt = e.target.closest('.ck-ship-opt');
   if (!opt) return;
   const radio = opt.querySelector('input[type=radio]');
-  if (radio) {
-    radio.checked = true;
-    updateShipping();
-  }
+  if (radio) { radio.checked = true; updateShipping(); }
 });
 
 function confirmOrder() {
-  // hide all sections
-  [1,2,3].forEach(i => {
-    const s = document.getElementById('ck-sec-' + i);
-    if (s) s.style.display = 'none';
-  });
+  [1,2,3].forEach(i => { const s = document.getElementById('ck-sec-' + i); if (s) s.style.display = 'none'; });
   const confirmSec = document.getElementById('ck-sec-confirm');
   if (confirmSec) confirmSec.style.display = 'block';
-  // generate order number
-  const num = 'KNJ-' + Math.floor(10000 + Math.random() * 90000);
-  document.getElementById('order-num').textContent = num;
-  // hide nav badge / clear cart
+  document.getElementById('order-num').textContent = 'KNJ-' + Math.floor(10000 + Math.random() * 90000);
   cart = [];
   renderCart();
   window.scrollTo(0,0);
@@ -3114,13 +2971,69 @@ function formatCard(input) {
   let v = input.value.replace(/\D/g,'').substring(0,16);
   input.value = v.replace(/(.{4})/g,'$1  ').trim();
 }
-
 function formatExpiry(input) {
   let v = input.value.replace(/\D/g,'').substring(0,4);
   if (v.length >= 2) v = v.substring(0,2) + ' / ' + v.substring(2);
   input.value = v;
 }
 
+/* ══════════════════════════════════════
+   POPUP BIENVENUE — LOGIQUE
+══════════════════════════════════════ */
+function initWelcomePopup() {
+  // Apparaît à chaque visite — délai de 1.8s pour laisser la page s'installer
+  setTimeout(() => {
+    const popup = document.getElementById('welcome-popup');
+    if (popup) {
+      popup.classList.add('visible');
+      document.body.classList.add('popup-open');
+    }
+  }, 1800);
+}
+
+function closeWelcomePopup() {
+  const popup = document.getElementById('welcome-popup');
+  if (!popup) return;
+  popup.classList.remove('visible');
+  popup.classList.add('hiding');
+  document.body.classList.remove('popup-open');
+  setTimeout(() => {
+    popup.style.display = 'none';
+    popup.classList.remove('hiding');
+  }, 450);
+}
+
+function copyPromoCode() {
+  const code = document.getElementById('wp-code-text').textContent.trim();
+  const label = document.getElementById('wp-copy-label');
+  const icon  = document.getElementById('wp-copy-icon');
+
+  navigator.clipboard.writeText(code).then(() => {
+    label.textContent = 'Code copié !';
+    icon.textContent  = '✓';
+    // Pré-remplir le champ promo du panier si accessible
+    const promoInput = document.querySelector('.promo-input');
+    if (promoInput) promoInput.value = code;
+    showToast('Code "' + code + '" copié — utilisez-le au panier');
+    setTimeout(() => {
+      label.textContent = 'Copier le code';
+      icon.textContent  = '⧉';
+    }, 2600);
+  }).catch(() => {
+    // Fallback si Clipboard API indisponible
+    label.textContent = code + ' — copiez-le !';
+    setTimeout(() => { label.textContent = 'Copier le code'; }, 3000);
+  });
+}
+
+/* ── INIT ── */
+document.addEventListener('DOMContentLoaded', () => {
+  activate('accueil');
+  renderCart();
+  setTimeout(() => observeFadeUps(document.getElementById('page-accueil')), 120);
+  // Lancer la popup de bienvenue
+  initWelcomePopup();
+});
 </script>
 
 </body>
