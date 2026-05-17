@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Politique de Retour — Kunnaja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brun: #29150B;
+  --brun2: #4A2918;
+  --brun3: #1a0d06;
+  --or: #D4AF37;
+  --creme: #F5EFE0;
+  --creme2: #EDE3CE;
+  --muted: #7a6650;
+  --serif: 'Cormorant Garamond','Georgia',serif;
+  --sans: 'Cormorant Garamond','Georgia',serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: var(--sans); background: var(--creme); color: var(--brun); line-height: 1.7; }
+
+#nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 56px;
+  height: 68px;
+  background: rgba(245, 239, 224, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 0.5px solid rgba(41, 21, 11, 0.12);
+}
+
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.nav-logo:hover { color: var(--brun2); }
+
+.nav-right {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.nav-icon-btn {
+  background: none;
+  border: none;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--brun);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.nav-icon-btn:hover { color: var(--or); }
+
+main { padding-top: 68px; padding-bottom: 0; }
+
+.page-header {
+  padding: 80px 80px;
+  border-bottom: 0.5px solid rgba(41,21,11,0.1);
+}
+
+.page-title {
+  font-family: var(--serif);
+  font-size: clamp(38px, 4.5vw, 60px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--brun);
+}
+
+.page-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 80px;
+}
+
+.page-content h2 {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--brun);
+  margin: 40px 0 20px 0;
+  padding-top: 20px;
+}
+
+.page-content h3 {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--brun);
+  margin: 30px 0 15px 0;
+}
+
+.page-content p {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.page-content ul {
+  list-style: none;
+  margin: 20px 0 20px 0;
+}
+
+.page-content li {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--muted);
+  margin-bottom: 10px;
+  padding-left: 20px;
+  position: relative;
+}
+
+.page-content li:before {
+  content: "✓";
+  color: var(--or);
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+
+.highlight {
+  background: var(--creme2);
+  padding: 20px;
+  border-left: 3px solid var(--or);
+  margin: 24px 0;
+}
+
+.site-footer {
+  background: var(--brun3);
+  padding: 64px 80px 36px;
+  margin-top: 80px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 52px;
+}
+
+.footer-logo {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--creme);
+  margin-bottom: 14px;
+}
+
+.footer-col-t {
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--or);
+  opacity: 0.75;
+  margin-bottom: 18px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.footer-links a {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(245,239,224,0.38);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover { color: var(--or); }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 0.5px solid rgba(245,239,224,0.07);
+  padding-top: 28px;
+}
+
+.footer-copy {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(245,239,224,0.22);
+}
+
+@media (max-width: 900px) {
+  #nav { padding: 0 24px; }
+  .page-header, .page-content { padding: 40px 24px; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-logo" onclick="window.location.href='index.html'">Kunnaja</div>
+  <div class="nav-right">
+    <button class="nav-icon-btn" onclick="window.location.href='index.html'">Retour au site</button>
+  </div>
+</nav>
+
+<main>
+  <div class="page-header">
+    <h1 class="page-title">Politique de Retour</h1>
+  </div>
+
+  <div class="page-content">
+
+    <p><strong>Dernière mise à jour</strong> : Mai 2025</p>
+
+    <div class="highlight">
+      <p><strong>Notre engagement envers vous</strong><br>
+      Chez Kunnaja, nous voulons que vous soyez <strong>100% satisfait</strong> de votre achat. Si ce n'est pas le cas, nous avons une solution simple et sans prise de tête : les retours. Vous avez <strong>30 jours</strong> pour changer d'avis. Pas d'excuse obligatoire. Pas de question. Juste une démarche claire et respectueuse.</p>
+    </div>
+
+    <h2>1. Délai de Retour</h2>
+    <h3>1.1 Période de rétractation</h3>
+    <p>Vous disposez de <strong>30 jours calendaires</strong> à compter de la <strong>date de réception</strong> de votre commande pour demander un retour.</p>
+
+    <h3>1.2 Comptage du délai</h3>
+    <p>Le délai s'étend jusqu'à minuit le dernier jour. Les weekends et jours fériés sont comptabilisés.</p>
+
+    <h2>2. Conditions de Retour</h2>
+    <h3>Pour que votre retour soit accepté, les articles doivent être :</h3>
+    <ul>
+      <li><strong>Neufs et non endommagés</strong></li>
+      <li><strong>Non portés</strong> (pas de traces de port, d'usure, ou de transpiration)</li>
+      <li><strong>Non lavés</strong> (pas de résidus de lessive, pas d'odeur)</li>
+      <li><strong>Avec étiquettes intactes</strong> (code-barres, composition textile lisible)</li>
+      <li><strong>Complets</strong> (avec tous les accessoires d'origine, s'il y en a)</li>
+    </ul>
+
+    <h2>3. Types de Retour</h2>
+    <h3>3.1 Retour pour raison personnelle</h3>
+    <p><strong>Délai :</strong> 30 jours<br>
+    <strong>Frais de retour :</strong> À votre charge<br>
+    <strong>Remboursement :</strong> 100% du prix d'achat (hors frais de retour)<br>
+    <strong>Délai de traitement :</strong> 14 jours après réception des articles</p>
+
+    <h3>3.2 Retour pour défaut ou produit endommagé</h3>
+    <p><strong>Délai :</strong> 30 jours (ou jusqu'à 2 ans pour garantie légale)<br>
+    <strong>Frais de retour :</strong> <strong>Gratuit</strong> (nous couvrons les frais)<br>
+    <strong>Remboursement :</strong> 100% du prix d'achat + frais de retour<br>
+    <strong>Alternative :</strong> Échange gratuit pour une autre taille/couleur<br>
+    <strong>Délai de traitement :</strong> 14 jours après réception</p>
+
+    <h2>4. Comment Initier un Retour</h2>
+    <h3>4.1 Étape 1 : Contactez-nous</h3>
+    <p>Envoyez un email à <strong>contact@kunnaja.com</strong> avec :</p>
+    <ul>
+      <li>Votre <strong>numéro de commande</strong> (dans votre email de confirmation)</li>
+      <li>La <strong>raison du retour</strong> (taille inadaptée, couleur décevante, défaut, etc.)</li>
+      <li><strong>Photos</strong> (si défaut : montrez le problème)</li>
+    </ul>
+
+    <h3>4.2 Étape 2 : Reçevez une étiquette de retour</h3>
+    <p>Une fois approuvé, nous vous enverrons par email une <strong>étiquette de retour</strong> (prépayée si retour pour défaut), l'<strong>adresse de retour</strong> Kunnaja, et un <strong>identifiant de suivi</strong>.</p>
+
+    <h3>4.3 Étape 3 : Emballez & Renvoyez</h3>
+    <ul>
+      <li><strong>Emballez soigneusement</strong> les articles dans une boîte</li>
+      <li><strong>Collez l'étiquette</strong> de retour sur l'extérieur</li>
+      <li><strong>Déposez</strong> chez le transporteur (Colissimo, Chronopost, Mondial Relay, etc.)</li>
+      <li><strong>Conservez</strong> le reçu de dépôt comme preuve d'envoi</li>
+    </ul>
+
+    <h3>4.4 Étape 4 : Nous recevons & Traitons</h3>
+    <p>Nous inspections les articles retournés dans les <strong>7 jours</strong> de réception. Si tout est conforme, nous initierons le remboursement (14 jours ouvrés) et vous enverrons un email de confirmation.</p>
+
+    <h2>5. Frais de Retour</h2>
+    <h3>5.1 Retour pour changement d'avis</h3>
+    <p>Les <strong>frais de retour sont à votre charge</strong>. Vous pouvez utiliser le transporteur de votre choix :</p>
+    <ul>
+      <li>Colissimo : ~€5–8</li>
+      <li>Chronopost : ~€10–15</li>
+      <li>Mondial Relay : ~€3–5 (le moins cher pour petits paquets)</li>
+    </ul>
+
+    <h3>5.2 Retour pour défaut ou dommage logistique</h3>
+    <p><strong>Nous couvrons les frais de retour</strong> — vous n'avez rien à payer. L'étiquette prépayée sera incluse dans l'email de confirmation.</p>
+
+    <h2>6. Délais de Remboursement</h2>
+    <p>
+    <strong>Approbation de retour :</strong> 24–48h<br>
+    <strong>Réception du colis :</strong> 3–7 jours (dépend du transporteur)<br>
+    <strong>Inspection & vérification :</strong> 7 jours<br>
+    <strong>Traitement du remboursement :</strong> 14 jours ouvrés<br>
+    <strong>Apparition sur compte bancaire :</strong> 2–5 jours (selon votre banque)<br>
+    <strong>Total estimé :</strong> 30–40 jours
+    </p>
+
+    <h2>7. Politique d'Échange</h2>
+    <h3>7.1 Échange gratuit</h3>
+    <p>Vous pouvez échanger pour une <strong>taille différente</strong>, une <strong>couleur différente</strong>, ou un <strong>produit différent</strong> (même valeur ou moins). Aucun frais supplémentaire.</p>
+
+    <h3>7.2 Processus d'échange</h3>
+    <ul>
+      <li>Contactez-nous à contact@kunnaja.com</li>
+      <li>Indiquez la taille/couleur/produit désiré</li>
+      <li>Nous envoyons le nouvel article d'abord</li>
+      <li>Vous retournez l'ancien à votre rythme (30 jours)</li>
+    </ul>
+
+    <h2>8. Questions Fréquentes</h2>
+    <p><strong>Q : Puis-je retourner un article porté une seule fois ?</strong><br>
+    R : Non. "Porté" = non-retourable. Les articles doivent être neufs, non portés, non lavés.</p>
+
+    <p><strong>Q : Combien de temps pour voir l'argent dans mon compte ?</strong><br>
+    R : ~14–30 jours après réception de votre colis. Puis 2–5 jours de votre banque.</p>
+
+    <p><strong>Q : Et si le colis se perd en route ?</strong><br>
+    R : C'est pour ça que vous devez garder votre reçu de dépôt. Nous investiguerons avec le transporteur.</p>
+
+    <p><strong>Q : Puis-je demander un crédit magasin au lieu d'un remboursement ?</strong><br>
+    R : Oui ! Crédit de 110% du montant (bonus 10% pour votre confiance). Valable 1 an.</p>
+
+    <h2>9. Nous Contacter</h2>
+    <p><strong>Email :</strong> contact@kunnaja.com<br>
+    <strong>Objet recommandé :</strong> "Demande de retour — [Numéro de commande]"<br>
+    <strong>Heures de réponse :</strong> 24–48h (jours ouvrés)</p>
+
+    <p style="margin-top: 60px; padding-top: 20px; border-top: 0.5px solid rgba(41,21,11,0.1);"><strong>Merci de votre confiance.</strong></p>
+    <p><em>L'ardeur comme signature.</em></p>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Kunnaja</div>
+      <p style="font-family: var(--sans); font-size: 13px; font-weight: 300; line-height: 1.82; color: rgba(245,239,224,0.38); max-width: 240px;">Une marque née de l'ardeur et du mouvement. Des pièces pour ceux qui construisent leur avenir, entre Bamako et Paris.</p>
+    </div>
+    <div>
+      <p class="footer-col-t">Collection</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Toutes les pièces</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-t">La marque</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Notre histoire</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-t">Légal</p>
+      <ul class="footer-links">
+        <li><a href="cgv.html">Conditions de Vente</a></li>
+        <li><a href="retours.html">Politique de Retour</a></li>
+        <li><a href="#">Confidentialité</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Kunnaja. Tous droits réservés.</p>
+  </div>
+</footer>
+
+</body>
+</html>

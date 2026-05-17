@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conditions de Vente — Kunnaja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brun: #29150B;
+  --brun2: #4A2918;
+  --brun3: #1a0d06;
+  --or: #D4AF37;
+  --creme: #F5EFE0;
+  --creme2: #EDE3CE;
+  --muted: #7a6650;
+  --serif: 'Cormorant Garamond','Georgia',serif;
+  --sans: 'Cormorant Garamond','Georgia',serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: var(--sans); background: var(--creme); color: var(--brun); line-height: 1.7; }
+
+#nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 56px;
+  height: 68px;
+  background: rgba(245, 239, 224, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 0.5px solid rgba(41, 21, 11, 0.12);
+}
+
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.nav-logo:hover { color: var(--brun2); }
+
+.nav-right {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.nav-icon-btn {
+  background: none;
+  border: none;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--brun);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.nav-icon-btn:hover { color: var(--or); }
+
+main { padding-top: 68px; padding-bottom: 0; }
+
+.page-header {
+  padding: 80px 80px;
+  border-bottom: 0.5px solid rgba(41,21,11,0.1);
+}
+
+.page-title {
+  font-family: var(--serif);
+  font-size: clamp(38px, 4.5vw, 60px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--brun);
+}
+
+.page-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 80px;
+}
+
+.page-content h2 {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--brun);
+  margin: 40px 0 20px 0;
+  padding-top: 20px;
+}
+
+.page-content h3 {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--brun);
+  margin: 30px 0 15px 0;
+}
+
+.page-content p {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.page-content ul {
+  list-style: none;
+  margin: 20px 0 20px 0;
+}
+
+.page-content li {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--muted);
+  margin-bottom: 10px;
+  padding-left: 20px;
+  position: relative;
+}
+
+.page-content li:before {
+  content: "✓";
+  color: var(--or);
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+
+.page-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  border: 0.5px solid rgba(41,21,11,0.1);
+}
+
+.page-content th, .page-content td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 0.5px solid rgba(41,21,11,0.1);
+  font-family: var(--sans);
+  font-size: 14px;
+}
+
+.page-content th {
+  background: var(--creme2);
+  font-weight: 500;
+  color: var(--brun);
+}
+
+.page-content td {
+  color: var(--muted);
+}
+
+.site-footer {
+  background: var(--brun3);
+  padding: 64px 80px 36px;
+  margin-top: 80px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 52px;
+}
+
+.footer-logo {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--creme);
+  margin-bottom: 14px;
+}
+
+.footer-col-t {
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--or);
+  opacity: 0.75;
+  margin-bottom: 18px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.footer-links a {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(245,239,224,0.38);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover { color: var(--or); }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 0.5px solid rgba(245,239,224,0.07);
+  padding-top: 28px;
+}
+
+.footer-copy {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(245,239,224,0.22);
+}
+
+@media (max-width: 900px) {
+  #nav { padding: 0 24px; }
+  .page-header, .page-content { padding: 40px 24px; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-logo" onclick="window.location.href='index.html'">Kunnaja</div>
+  <div class="nav-right">
+    <button class="nav-icon-btn" onclick="window.location.href='index.html'">Retour au site</button>
+  </div>
+</nav>
+
+<main>
+  <div class="page-header">
+    <h1 class="page-title">Conditions de Vente</h1>
+  </div>
+
+  <div class="page-content">
+
+    <p><strong>Dernière mise à jour</strong> : Mai 2025</p>
+
+    <h2>1. Objet</h2>
+    <p>Les présentes Conditions Générales de Vente (CGV) régissent les ventes de produits textiles de la marque <strong>Kunnaja</strong> effectuées via le site www.kunnaja.com (ci-après « le Site »). En passant une commande sur le Site, vous acceptez sans réserve les présentes CGV.</p>
+
+    <h2>2. Produits & Disponibilité</h2>
+    <h3>2.1 Description des produits</h3>
+    <p>Les produits proposés sur le Site sont décrits avec soin. Les photos sont autant que possible fidèles à la réalité. Cependant, en raison des variations de rendu selon les écrans et conditions lumineuses, une légère différence de couleur peut subsister.</p>
+    <p>Chaque produit Kunnaja est constitué de matières naturelles (coton twill, cotton jersey, oxford, molleton). Les variations mineures de teinte ou de texture sont le fruit de l'artisanat et constituent une garantie d'authenticité, non un défaut.</p>
+
+    <h3>2.2 Disponibilité & Stock</h3>
+    <p>Les produits sont proposés dans la limite des stocks disponibles. En cas d'indisponibilité après validation de votre commande, nous vous en informerons par email dans les <strong>48 heures</strong>. Vous serez remboursé immédiatement, ou une alternative vous sera proposée.</p>
+
+    <h3>2.3 Tarification</h3>
+    <p>Les prix affichés s'entendent <strong>TTC</strong> (toutes taxes comprises). Ils sont susceptibles de modification à tout moment, mais les modifications n'affectent que les commandes postérieures à la modification du prix.</p>
+
+    <h2>3. Commande & Conclusion du Contrat</h2>
+    <h3>3.1 Processus de commande</h3>
+    <p>La commande s'effectue en <strong>3 étapes</strong> : (1) Coordonnées : Vos informations personnelles et adresse de livraison, (2) Livraison : Choix du mode de transport, (3) Paiement : Finalisation par carte bancaire ou PayPal. Chaque étape peut être modifiée avant la validation finale.</p>
+
+    <h3>3.2 Validation de la commande</h3>
+    <p>La commande est définitivement validée une fois le paiement approuvé. Un email de confirmation contenant le récapitulatif et le numéro de commande vous sera envoyé.</p>
+
+    <h3>3.3 Droit de rétractation</h3>
+    <p>Vous disposez d'un délai de <strong>30 jours</strong> à compter de la réception de votre commande pour vous rétracter, sans motif et sans pénalité. Pour exercer ce droit, contactez-nous via contact@kunnaja.com avec votre numéro de commande et retournez les articles neufs, non portés, non lavés, dans leur emballage d'origine. Les frais de retour vous incombent (sauf défaut). Délai de traitement du remboursement : <strong>14 jours</strong> après réception des articles.</p>
+
+    <h2>4. Livraison</h2>
+    <h3>4.1 Modes de livraison disponibles</h3>
+    <table>
+      <tr>
+        <th>Mode</th>
+        <th>Délai</th>
+        <th>Coût</th>
+      </tr>
+      <tr>
+        <td>Livraison standard</td>
+        <td>3–5 jours ouvrés</td>
+        <td>Offerte dès 80€ / 5€ sinon</td>
+      </tr>
+      <tr>
+        <td>Livraison express</td>
+        <td>24–48h</td>
+        <td>+9€</td>
+      </tr>
+      <tr>
+        <td>Point relais (Mondial Relay)</td>
+        <td>4–6 jours ouvrés</td>
+        <td>+3€</td>
+      </tr>
+    </table>
+
+    <h3>4.2 Zone de livraison</h3>
+    <p>Nous livrons actuellement en <strong>France métropolitaine</strong>. Une extension européenne est prévue courant 2025.</p>
+
+    <h3>4.3 Suivi de votre commande</h3>
+    <p>Un numéro de suivi vous sera envoyé par email dès l'expédition. Vous pourrez suivre votre colis en temps réel sur le site du transporteur.</p>
+
+    <h3>4.4 Délais & Responsabilité</h3>
+    <p>Les délais annoncés sont indicatifs. Kunnaja n'est pas responsable des retards causés par le transporteur. En cas de perte ou dommage lors de la livraison, contactez le transporteur dans les <strong>48 heures</strong> avec photos à l'appui.</p>
+
+    <h2>5. Paiement</h2>
+    <h3>5.1 Moyens de paiement acceptés</h3>
+    <ul>
+      <li>Cartes bancaires (Visa, Mastercard, American Express)</li>
+      <li>PayPal</li>
+      <li>Virement bancaire (sur demande)</li>
+    </ul>
+
+    <h3>5.2 Sécurité des paiements</h3>
+    <p>Tous les paiements sont traités via <strong>protocole SSL</strong> (chiffrement 256-bit). Vos données bancaires ne sont jamais conservées sur nos serveurs.</p>
+
+    <h2>6. Qualité & Garantie</h2>
+    <h3>6.1 Garantie légale</h3>
+    <p>Tous les produits Kunnaja bénéficient de la <strong>garantie légale de conformité</strong> (2 ans) et de la <strong>garantie légale des vices cachés</strong> (6 mois), conformément au Code de la Consommation.</p>
+
+    <h3>6.2 Vices cachés</h3>
+    <p>Si un produit présente un défaut d'origine (couture défectueuse, matière défaillante), contactez-nous dans les <strong>30 jours</strong> avec photos. Nous procéderons à un échange ou remboursement.</p>
+
+    <h2>7. Données Personnelles & Confidentialité</h2>
+    <p>Kunnaja collecte vos données personnelles (nom, email, adresse) <strong>uniquement</strong> pour traiter votre commande et vous envoyer des communications relatives à votre achat. Vos données sont conservées le temps nécessaire à l'exécution de la commande et au respect des obligations légales. Vous pouvez vous désinscrire de nos emails marketing à tout moment.</p>
+
+    <h2>8. Droit Applicable & Juridiction</h2>
+    <h3>8.1 Droit applicable</h3>
+    <p>Les présentes CGV sont soumises à la <strong>loi française</strong>.</p>
+
+    <h3>8.2 Résolution des litiges</h3>
+    <p>En cas de litige, vous vous engagez d'abord à nous contacter pour trouver une solution amiable. Tout litige non résolu à l'amiable relève de la compétence exclusive des <strong>tribunaux du siège de Kunnaja</strong> (Paris, France).</p>
+
+    <h2>9. Contact & Support</h2>
+    <p><strong>Email</strong> : contact@kunnaja.com<br>Temps de réponse moyen : <strong>24–48h</strong> (jours ouvrés)</p>
+
+    <p style="margin-top: 60px; padding-top: 20px; border-top: 0.5px solid rgba(41,21,11,0.1);"><strong>Merci de votre confiance.</strong></p>
+    <p><em>L'ardeur comme signature.</em></p>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Kunnaja</div>
+      <p style="font-family: var(--sans); font-size: 13px; font-weight: 300; line-height: 1.82; color: rgba(245,239,224,0.38); max-width: 240px;">Une marque née de l'ardeur et du mouvement. Des pièces pour ceux qui construisent leur avenir, entre Bamako et Paris.</p>
+    </div>
+    <div>
+      <p class="footer-col-t">Collection</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Toutes les pièces</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-t">La marque</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Notre histoire</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-t">Légal</p>
+      <ul class="footer-links">
+        <li><a href="cgv.html">Conditions de Vente</a></li>
+        <li><a href="retours.html">Politique de Retour</a></li>
+        <li><a href="confidentialite.html">Confidentialité</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Kunnaja. Tous droits réservés.</p>
+  </div>
+</footer>
+
+</body>
+</html>
