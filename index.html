@@ -2192,8 +2192,8 @@ body.popup-open #toast {
         <p class="footer-copy">© 2025 Kunnaja. Tous droits réservés.</p>
         <div class="footer-legal">
           <a href="#">Mentions légales</a>
-          <a href="cvg.html">CGV</a>
-          <a href="retours.html">Politique de retours</a>
+          <a href="#">CGV</a>
+          <a href="#">Confidentialité</a>
         </div>
       </div>
     </footer>
@@ -2434,6 +2434,17 @@ body.popup-open #toast {
       <p style="font-family: var(--sans); font-size: 14px; font-weight: 300; color: var(--muted); margin-top: 32px; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.8;">Une vidéo qui raconte le voyage de Nansou. De Bamako à Paris. Du rêve à la réalité. Et comment chaque pièce Kunnaja porte cette histoire dans chaque détail.</p>
     </div>
 
+    <!-- DEUXIÈME VIDÉO — LA COLLECTION EN MOUVEMENT -->
+    <div style="background: var(--creme); padding: 80px 56px; text-align: center;">
+      <p class="eyebrow" style="margin-bottom: 24px; color: var(--muted); font-size: 11px;">Découvrir la collection</p>
+      <h2 style="font-family: var(--serif); font-size: clamp(32px, 3.5vw, 48px); font-weight: 400; color: var(--brun); margin-bottom: 40px; line-height: 1.1;">La collection<br><em style="font-style: italic;">en détail</em></h2>
+      <video width="100%" max-width="800px" style="border-radius: 0px; box-shadow: 0 20px 60px rgba(41,21,11,0.2); margin: 0 auto; display: block;" controls>
+        <source src="images/kunnaja_defile.mp4" type="video/mp4">
+        Votre navigateur ne supporte pas la vidéo HTML5.
+      </video>
+      <p style="font-family: var(--sans); font-size: 14px; font-weight: 300; color: var(--muted); margin-top: 32px; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.8;">Plongez dans chaque pièce de la collection. Des détails de couture à la qualité des matières. Découvrez comment Kunnaja conjugue minimalisme et artisanat dans chaque création.</p>
+    </div>
+
     <div class="values-strip">
       <div class="val-item"><div class="val-num">01</div><div class="val-title">L'Ardeur</div><p class="val-text">L'ADN de la marque. Cette énergie qui fait avancer même quand le chemin est dur. Chaque pièce Kunnaja en est imprégnée.</p></div>
       <div class="val-item"><div class="val-num">02</div><div class="val-title">L'Authenticité</div><p class="val-text">Entre Bamako et Paris, Kunnaja assume ses racines. Des créations qui affirment une identité singulière et fière, sans imitation.</p></div>
@@ -2663,43 +2674,78 @@ body.popup-open #toast {
 /* ── DATA PRODUITS ── */
 const PRODUCTS = [
   {
-    name: 'Veste Étoile', price: 149,
-    subtitle: 'Undercover Collection',
-    desc: 'Veste légère en coton twill, fermeture zippée centrale. Broderie double étoile satin au dos, monogramme KJ calligraphique ton-sur-ton. La pièce signature de la collection Kunnaja.',
-    colors: [{ hex: '#5a6a7a', label: 'Bleu-gris' }, { hex: '#29150B', label: 'Brun nuit' }],
-    details: { 'Matière': '100% coton twill, 240g/m²', 'Coupe': 'Regular fit', 'Entretien': 'Lavage 30°C', 'Origine': 'Portugal', 'Broderie': 'Satin Stitch, fil polyester mat' },
+    name: 'Les Étoiles Chanceuse', price: 49.99,
+    subtitle: 'Collection Printemps/Été',
+    desc: 'Produit leader de la collection. Design épuré et intemporel. Parfait pour ceux qui cherchent la qualité signature Kunnaja.',
+    colors: [
+      { hex: '#000000', label: 'Noir' },
+      { hex: '#FFFFFF', label: 'Blanc', border: true },
+      { hex: '#BEAA89', label: 'Beige', border: true },
+      { hex: '#4A7C5C', label: 'Vert' },
+      { hex: '#C41E3A', label: 'Rouge' },
+      { hex: '#1F4788', label: 'Bleu' }
+    ],
+    details: { 'Matière': '100% coton premium', 'Coupe': 'Regular fit', 'Entretien': 'Lavage 30°C', 'Origine': 'Portugal', 'Finition': 'Couture soignée' },
     imgs: ['images/E-shop Model _ Back View.png', 'images/E-shop Model _ 3_4 Pose.png', 'images/E-shop Model _ Urban Editorial.png']
   },
   {
-    name: 'T-Shirt Entrelacé', price: 89,
-    subtitle: 'Undercover Collection',
-    desc: '260g/m² heavy cotton jersey, col rond, épaules tombantes, coupe oversize. Broderie intertwined rope KJ au bas du vêtement — un secret de marque dans les étoiles.',
-    colors: [{ hex: '#4a7a9b', label: 'Bleu 68' }, { hex: '#F5EFE0', label: 'Crème', border: true }],
-    details: { 'Matière': '100% coton jersey, 260g/m²', 'Coupe': 'Oversize', 'Entretien': 'Lavage 40°C', 'Origine': 'Portugal', 'Broderie': 'Chain-stitch, fil mat' },
+    name: 'Le Basique', price: 14.99,
+    subtitle: 'Collection Essentiels',
+    desc: 'L\'indispensable de la garde-robe. Un basique revisité avec l\'ardeur Kunnaja. Porté seul ou en layering.',
+    colors: [
+      { hex: '#000000', label: 'Noir' },
+      { hex: '#FFFFFF', label: 'Blanc', border: true },
+      { hex: '#BEAA89', label: 'Beige', border: true },
+      { hex: '#4A7C5C', label: 'Vert' },
+      { hex: '#C41E3A', label: 'Rouge' },
+      { hex: '#1F4788', label: 'Bleu' }
+    ],
+    details: { 'Matière': '100% coton jersey, 200g/m²', 'Coupe': 'Regular', 'Entretien': 'Lavage 40°C', 'Origine': 'Portugal' },
     imgs: ['images/Outdoor Lookbook.png', 'images/Back View Shot.png', 'images/3_4 Minimalist Shot.png']
   },
   {
-    name: 'Chemise Tressée', price: 109,
-    subtitle: 'Collection Printemps/Été',
-    desc: 'Chemise manches courtes en coton oxford blanc, col à pointes. Broderie braid & monogramme KJ sur la poche poitrine. Liseré noir en finition de manche — élégance discrète.',
-    colors: [{ hex: '#FFFFFF', label: 'Blanc', border: true }, { hex: '#F5EFE0', label: 'Crème', border: true }],
-    details: { 'Matière': '100% coton oxford', 'Coupe': 'Regular fit', 'Entretien': 'Lavage 30°C', 'Origine': 'Portugal', 'Broderie': 'Point chaîne, fil noir' },
+    name: 'La Signature', price: 34.99,
+    subtitle: 'Collection Signature',
+    desc: 'La pièce qui porte la marque. Avec le monogramme KJ signature. L\'élégance discrète Kunnaja en un coup d\'œil.',
+    colors: [
+      { hex: '#000000', label: 'Noir' },
+      { hex: '#FFFFFF', label: 'Blanc', border: true },
+      { hex: '#BEAA89', label: 'Beige', border: true },
+      { hex: '#4A7C5C', label: 'Vert' },
+      { hex: '#C41E3A', label: 'Rouge' },
+      { hex: '#1F4788', label: 'Bleu' }
+    ],
+    details: { 'Matière': '100% coton oxford', 'Coupe': 'Regular fit', 'Entretien': 'Lavage 30°C', 'Origine': 'Portugal', 'Broderie': 'Monogramme KJ' },
     imgs: ['images/Kunnaja Shirt _ 9_16 Lifestyle.png', 'images/Kunnaja Shirt _ 9_16 Beige.png', 'images/Kunnaja Shirt _ 9_16 Editorial.png']
   },
   {
-    name: 'Cargo KJ', price: 129,
-    subtitle: 'Collection Printemps/Été',
-    desc: 'Cargo en coton kaki, coupe relaxed. 6 poches fonctionnelles, ceinture élastiquée, boutons dorés. Broderie rope KJ sur la poche latérale — fonctionnel et identitaire.',
-    colors: [{ hex: '#7a8c6a', label: 'Kaki' }, { hex: '#29150B', label: 'Brun nuit' }],
-    details: { 'Matière': '100% coton twill', 'Coupe': 'Relaxed', 'Entretien': 'Lavage 30°C', 'Origine': 'Tunisie', 'Broderie': 'Point chaîne, ton-sur-ton' },
+    name: 'Le Simple', price: 34.99,
+    subtitle: 'Collection Essentiels',
+    desc: 'Simple mais façonné. Minimalisme assumé. Coupe généreuse, matière noble. Le simple qui dit tout.',
+    colors: [
+      { hex: '#000000', label: 'Noir' },
+      { hex: '#FFFFFF', label: 'Blanc', border: true },
+      { hex: '#BEAA89', label: 'Beige', border: true },
+      { hex: '#4A7C5C', label: 'Vert' },
+      { hex: '#C41E3A', label: 'Rouge' },
+      { hex: '#1F4788', label: 'Bleu' }
+    ],
+    details: { 'Matière': '100% coton twill', 'Coupe': 'Relaxed', 'Entretien': 'Lavage 30°C', 'Origine': 'Tunisie' },
     imgs: ['images/Side Profile Studio.png', 'images/Outdoor Lifestyle.png', 'images/Urban Street Look.png']
   },
   {
-    name: 'Short Entrelacé', price: 89,
-    subtitle: 'Undercover Collection',
-    desc: 'Short en molleton gris chiné 300g/m², coupe mi-cuisse, ceinture à cordon. Broderie intertwined rope + monogramme KJ — le confort signature de la collection.',
-    colors: [{ hex: '#b0b0b0', label: 'Gris chiné' }, { hex: '#29150B', label: 'Brun nuit' }],
-    details: { 'Matière': '60% coton, 40% polyester, 300g/m²', 'Coupe': 'Regular', 'Entretien': 'Lavage 30°C', 'Origine': 'Tunisie', 'Broderie': 'Chain-stitch, fil mat' },
+    name: 'Le Petit Confort', price: 19.99,
+    subtitle: 'Collection Confort',
+    desc: 'Douceur et légèreté réunies. Parfait pour les jours où on veut être bien. Le confort qui ne sacrifie rien à l\'élégance.',
+    colors: [
+      { hex: '#000000', label: 'Noir' },
+      { hex: '#FFFFFF', label: 'Blanc', border: true },
+      { hex: '#BEAA89', label: 'Beige', border: true },
+      { hex: '#4A7C5C', label: 'Vert' },
+      { hex: '#C41E3A', label: 'Rouge' },
+      { hex: '#1F4788', label: 'Bleu' }
+    ],
+    details: { 'Matière': '60% coton, 40% polyester, 300g/m²', 'Coupe': 'Regular', 'Entretien': 'Lavage 30°C', 'Origine': 'Tunisie' },
     imgs: ['images/Male Model Shorts 2.png', 'images/Male Model Shorts 3.png', 'images/Male Model Shorts 4.png']
   }
 ];
